@@ -2,25 +2,83 @@
 
 @layer base {
   :root {
-    --bg-canvas: #F7F8FA;
-    --bg-alt: #EEF2F6;
+    color-scheme: light;
+
+    --bg-canvas: #F8FAFC;
+    --bg-alt: #EEF3F9;
     --bg-surface: #FCFDFE;
+    --bg-surface-soft: #F5F8FC;
+    --bg-navbar: rgba(248, 250, 252, 0.92);
 
-    --accent-slate: #365675;
-    --accent-slate-hover: #2A4560;
-    --accent-slate-tint: #EAF0F6;
-    --accent-slate-border: #C5D4E3;
+    --accent-blue: #1F4E8C;
+    --accent-blue-hover: #183E70;
+    --accent-blue-tint: #EAF2FB;
+    --accent-blue-border: #BDD6F2;
+    --accent-blue-ink: #1A4278;
+    --btn-blue-bg: #1F4E8C;
+    --btn-blue-hover: #183E70;
 
-    --accent-terracotta: #B86472;
-    --accent-terracotta-hover: #9E505E;
-    --accent-terracotta-tint: #FAF0F2;
-    --accent-terracotta-border: #E8C5CB;
+    --accent-rose: #D65C82;
+    --accent-rose-hover: #BE476C;
+    --accent-rose-tint: #FDF0F4;
+    --accent-rose-border: #F4C4D3;
+    --accent-rose-ink: #A9395D;
+    --btn-rose-bg: #D65C82;
+    --btn-rose-hover: #BE476C;
 
-    --ink-primary: #182230;
-    --ink-secondary: #475569;
+    --ink-primary: #162234;
+    --ink-secondary: #425268;
     --ink-muted: #64748B;
 
-    --border-subtle: #DDE3EC;
+    --border-subtle: #DCE4F0;
+    --border-strong: #CBD8E8;
+
+    --card-shadow: 0 14px 34px -24px rgba(22, 34, 52, 0.16);
+    --card-shadow-hover: 0 16px 32px -16px rgba(22, 34, 52, 0.14), 0 4px 12px -6px rgba(214, 92, 130, 0.12);
+    --radial-blue: rgba(31, 78, 140, 0.08);
+    --radial-rose: rgba(214, 92, 130, 0.08);
+    --selection-bg: #FBDCE6;
+    --selection-ink: #162234;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+
+    --bg-canvas: #0F172A;
+    --bg-alt: #131E33;
+    --bg-surface: #18243A;
+    --bg-surface-soft: #1E2D47;
+    --bg-navbar: rgba(15, 23, 42, 0.88);
+
+    --accent-blue: #7DB5F0;
+    --accent-blue-hover: #9BC8F6;
+    --accent-blue-tint: rgba(125, 181, 240, 0.14);
+    --accent-blue-border: rgba(125, 181, 240, 0.3);
+    --accent-blue-ink: #CFE4FB;
+    --btn-blue-bg: #2A63A8;
+    --btn-blue-hover: #3575C2;
+
+    --accent-rose: #ED82A4;
+    --accent-rose-hover: #F49BB8;
+    --accent-rose-tint: rgba(237, 130, 164, 0.14);
+    --accent-rose-border: rgba(237, 130, 164, 0.32);
+    --accent-rose-ink: #FAD0DE;
+    --btn-rose-bg: #C95277;
+    --btn-rose-hover: #DB6288;
+
+    --ink-primary: #EDF2FA;
+    --ink-secondary: #A9B8CC;
+    --ink-muted: #7F93AE;
+
+    --border-subtle: #253552;
+    --border-strong: #314569;
+
+    --card-shadow: 0 18px 36px -22px rgba(4, 9, 20, 0.65);
+    --card-shadow-hover: 0 20px 38px -18px rgba(4, 9, 20, 0.78), 0 4px 14px -6px rgba(237, 130, 164, 0.16);
+    --radial-blue: rgba(125, 181, 240, 0.1);
+    --radial-rose: rgba(237, 130, 164, 0.09);
+    --selection-bg: rgba(237, 130, 164, 0.3);
+    --selection-ink: #EDF2FA;
   }
 
   html {
@@ -37,15 +95,16 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     line-height: 1.65;
+    transition: background-color 250ms ease, color 250ms ease;
   }
 
   ::selection {
-    background-color: #F2D7DC;
-    color: #182230;
+    background-color: var(--selection-bg);
+    color: var(--selection-ink);
   }
 
   :focus-visible {
-    outline: 2px solid #365675;
+    outline: 2px solid var(--accent-blue);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -60,42 +119,120 @@
 }
 
 .intro-editorial-bg {
-  background-color: #F7F8FA;
+  background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(circle at 92% 8%, rgba(54, 86, 117, 0.06), transparent 36%),
-    radial-gradient(circle at 6% 18%, rgba(184, 100, 114, 0.06), transparent 34%);
-}
-
-.section-divider-blue {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--accent-slate-border) 14%,
-    var(--accent-slate-border) 86%,
-    transparent 100%
-  );
+    radial-gradient(circle at 92% 8%, var(--radial-blue), transparent 38%),
+    radial-gradient(circle at 6% 16%, var(--radial-rose), transparent 36%);
+  transition: background-color 250ms ease;
 }
 
 .card-lift {
   transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease;
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
 }
 
 .card-lift:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px -16px rgba(24, 34, 48, 0.14), 0 4px 10px -6px rgba(54, 86, 117, 0.1);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background-color: var(--accent-rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFade 180ms ease-out both;
+}
+
+.animate-modal-in {
+  animation: modalEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  body,
   .card-lift,
-  .card-lift:hover {
+  .card-lift:hover,
+  .nav-link-underline::after,
+  .reveal-block,
+  .reveal-block.is-visible,
+  .animate-page-enter,
+  .animate-backdrop-in,
+  .animate-modal-in {
+    animation: none;
     transition: none;
     transform: none;
+    opacity: 1;
   }
 }

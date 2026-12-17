@@ -45,21 +45,21 @@ export function CategoryPage({
       {STUDY_EXERCISES.map((ex) => (
         <article
           key={ex.id}
-          className="card-lift flex flex-col justify-between rounded-2xl border border-[#EAE6EC] bg-white p-5"
+          className="card-lift flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
         >
           <div>
-            <h3 className="text-base font-semibold text-[#1D1E26]">{ex.title[lang]}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#525568]">
+            <h3 className="text-base font-semibold text-[var(--ink-primary)]">{ex.title[lang]}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
               {ex.description[lang]}
             </p>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE6EC] pt-3.5">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3.5">
             <div className="flex flex-wrap gap-1.5">
               {ex.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="font-mono-tech rounded-md border border-[#EAE6EC] bg-[#FCFAFB] px-2 py-0.5 text-[11px] text-[#525568]"
+                  className="font-mono-tech rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-2 py-0.5 text-[11px] text-[var(--ink-secondary)]"
                 >
                   {tag}
                 </span>
@@ -71,7 +71,7 @@ export function CategoryPage({
                   href={ex.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#FBF0F4] px-2.5 py-1.5 text-xs font-semibold text-[#9F4769] transition-colors hover:bg-[#F5DCE6]"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--btn-rose-bg)] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--btn-rose-hover)]"
                 >
                   {t.liveBtn}
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -81,7 +81,7 @@ export function CategoryPage({
                 href={ex.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#EAE6EC] bg-white px-2.5 py-1.5 text-xs font-medium text-[#525568] transition-colors hover:border-[#C6DCF0] hover:bg-[#EFF5FB] hover:text-[#1D1E26]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-blue)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--ink-primary)]"
               >
                 <Github className="h-3.5 w-3.5" />
                 {t.codeBtn}
@@ -94,80 +94,82 @@ export function CategoryPage({
   );
 
   return (
-    <section className="min-h-[75vh] bg-[#EEF2F6] py-10 sm:py-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C5D4E3] pb-6">
-          <button
-            type="button"
-            onClick={onBackHome}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DDE3EC] bg-[#FCFDFE] px-4 py-2 text-sm font-semibold text-[#182230] transition-colors hover:border-[#365675] hover:bg-[#EAF0F6] hover:text-[#365675]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {t.backToHome}
-          </button>
+    <>
+      <section className="animate-page-enter min-h-[75vh] bg-[var(--bg-alt)] py-10 transition-colors duration-200 sm:py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--accent-blue-border)] pb-6">
+            <button
+              type="button"
+              onClick={onBackHome}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-blue)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--accent-blue)] active:scale-[0.98]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              {t.backToHome}
+            </button>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.heading}>
-            {tabs.map((tab) => {
-              const isActive = tab.id === category;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => onSelectCategory(tab.id)}
-                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
-                    isActive
-                      ? 'border-[#365675] bg-[#365675] text-white'
-                      : 'border-[#DDE3EC] bg-[#FCFDFE] text-[#475569] hover:border-[#C5D4E3] hover:bg-[#EAF0F6] hover:text-[#365675]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="mt-8 max-w-2xl">
-          <p className="font-mono-tech text-xs font-medium uppercase tracking-wider text-[#B2577A]">
-            {t.eyebrow}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#182230] sm:text-4xl">
-            {currentMeta.title}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#525568] sm:text-base">
-            {currentMeta.description}
-          </p>
-        </div>
-
-        {category === 'exercises' ? (
-          <div className="mt-10">{renderExercisesGrid()}</div>
-        ) : (
-          <>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {displayedProjects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  lang={lang}
-                  t={t}
-                  onOpenDetails={setSelectedProject}
-                />
-              ))}
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.heading}>
+              {tabs.map((tab) => {
+                const isActive = tab.id === category;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => onSelectCategory(tab.id)}
+                    className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
+                      isActive
+                        ? 'border-[var(--btn-blue-bg)] bg-[var(--btn-blue-bg)] text-white shadow-xs'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-blue-border)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--accent-blue)]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
+          </div>
 
-            {category === 'all' && (
-              <div className="mt-14 border-t border-[#C6DCF0] pt-10">
-                <h2 className="font-serif-display text-2xl font-medium text-[#1D1E26]">
-                  {t.exercisesDividerLabel}
-                </h2>
-                <div className="mt-6">{renderExercisesGrid()}</div>
+          <div className="mt-8 max-w-2xl">
+            <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent-rose)]">
+              {t.eyebrow}
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-4xl">
+              {currentMeta.title}
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+              {currentMeta.description}
+            </p>
+          </div>
+
+          {category === 'exercises' ? (
+            <div className="mt-10">{renderExercisesGrid()}</div>
+          ) : (
+            <>
+              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {displayedProjects.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    lang={lang}
+                    t={t}
+                    onOpenDetails={setSelectedProject}
+                  />
+                ))}
               </div>
-            )}
-          </>
-        )}
-      </div>
+
+              {category === 'all' && (
+                <div className="mt-14 border-t border-[var(--accent-blue-border)] pt-10">
+                  <h2 className="text-2xl font-bold text-[var(--ink-primary)]">
+                    {t.exercisesDividerLabel}
+                  </h2>
+                  <div className="mt-6">{renderExercisesGrid()}</div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
 
       <ProjectModal
         project={selectedProject}
@@ -175,6 +177,6 @@ export function CategoryPage({
         t={t}
         onClose={() => setSelectedProject(null)}
       />
-    </section>
+    </>
   );
 }

@@ -8,12 +8,13 @@ import { SkillsSection } from './components/SkillsSection';
 import { TRANSLATIONS } from './i18n/translations';
 import type { CategoryRoute, Language } from './types';
 
-const STORAGE_KEY = 'portfolio-sara-lang';
+const LANG_STORAGE_KEY = 'portfolio-sara-lang';
+const THEME_STORAGE_KEY = 'portfolio-sara-theme';
 const VALID_CATEGORIES: CategoryRoute[] = ['all', 'web', 'backend', 'design', 'exercises'];
 
 function getInitialLanguage(): Language {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
     if (saved === 'en' || saved === 'pt') {
       return saved;
     }
@@ -21,6 +22,18 @@ function getInitialLanguage(): Language {
     // Ignore storage read failures
   }
   return 'pt';
+}
+
+function getInitialTheme(): 'light' | 'dark' {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') {
+      return saved;
+    }
+  } catch {
+    // Ignore storage read failures
+  }
+  return 'light';
 }
 
 function parseCategoryFromHash(): CategoryRoute | null {
@@ -36,13 +49,14 @@ function parseCategoryFromHash(): CategoryRoute | null {
 
 export function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [activeCategory, setActiveCategory] = useState<CategoryRoute | null>(parseCategoryFromHash);
 
   const t = TRANSLATIONS[lang];
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, lang);
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {
       // Ignore storage write failures
     }
@@ -51,12 +65,25 @@ export function App() {
   }, [lang, t.metaTitle]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage write failures
+    }
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
+  useEffect(() => {
     const onHashChange = () => {
       setActiveCategory(parseCategoryFromHash());
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   const handleOpenCategory = (category: CategoryRoute) => {
     setActiveCategory(category);
@@ -90,8 +117,15 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#182230]">
-      <Navbar lang={lang} onToggleLang={setLang} t={t.nav} onNavigateHome={handleNavigateHome} />
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-200">
+      <Navbar
+        lang={lang}
+        onToggleLang={setLang}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        t={t.nav}
+        onNavigateHome={handleNavigateHome}
+      />
       <main>
         {activeCategory ? (
           <CategoryPage
