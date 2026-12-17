@@ -42,10 +42,11 @@ export function CategoryPage({
 
   const renderExercisesGrid = () => (
     <div className="grid gap-5 sm:grid-cols-2">
-      {STUDY_EXERCISES.map((ex) => (
+      {STUDY_EXERCISES.map((ex, idx) => (
         <article
           key={ex.id}
-          className="card-lift flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
+          style={{ animationDelay: `${Math.min(idx * 55, 320)}ms` }}
+          className="animate-card-stagger card-lift flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
         >
           <div>
             <h3 className="text-base font-semibold text-[var(--ink-primary)]">{ex.title[lang]}</h3>
@@ -143,18 +144,23 @@ export function CategoryPage({
           </div>
 
           {category === 'exercises' ? (
-            <div className="mt-10">{renderExercisesGrid()}</div>
+            <div key={category} className="mt-10">{renderExercisesGrid()}</div>
           ) : (
             <>
-              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {displayedProjects.map((project) => (
-                  <ProjectCard
+              <div key={category} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {displayedProjects.map((project, idx) => (
+                  <div
                     key={project.id}
-                    project={project}
-                    lang={lang}
-                    t={t}
-                    onOpenDetails={setSelectedProject}
-                  />
+                    style={{ animationDelay: `${Math.min(idx * 55, 360)}ms` }}
+                    className="animate-card-stagger h-full"
+                  >
+                    <ProjectCard
+                      project={project}
+                      lang={lang}
+                      t={t}
+                      onOpenDetails={setSelectedProject}
+                    />
+                  </div>
                 ))}
               </div>
 

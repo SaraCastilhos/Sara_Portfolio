@@ -23,7 +23,15 @@ interface IntroSectionProps {
 export function IntroSection({ hero, about }: IntroSectionProps) {
   return (
     <section id="sobre" className="intro-editorial-bg relative overflow-hidden">
-      <div id="topo" className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8">
+      <span
+        aria-hidden="true"
+        className="animate-ambient-a pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[var(--accent-rose)]/10 blur-3xl"
+      />
+      <span
+        aria-hidden="true"
+        className="animate-ambient-b pointer-events-none absolute top-12 -right-24 h-96 w-96 rounded-full bg-[var(--accent-blue)]/11 blur-3xl"
+      />
+      <div id="topo" className="relative mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8">
         <div
           style={{ boxShadow: 'var(--card-shadow)' }}
           className="animate-page-enter rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-colors duration-200 sm:p-9"

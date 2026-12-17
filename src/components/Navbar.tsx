@@ -9,6 +9,7 @@ interface NavbarProps {
   onToggleLang: (next: Language) => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  activeSection: string;
   t: Translations['nav'];
   onNavigateHome: (sectionId?: string) => void;
 }
@@ -18,6 +19,7 @@ export function Navbar({
   onToggleLang,
   theme,
   onToggleTheme,
+  activeSection,
   t,
   onNavigateHome,
 }: NavbarProps) {
@@ -48,16 +50,23 @@ export function Navbar({
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-navbar)] backdrop-blur-md transition-colors duration-200">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-          {navLinks.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleLinkClick(item.id)}
-              className="nav-link-underline cursor-pointer text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent-blue)]"
-            >
-              {item.label}
-            </button>
-          ))}
+          {navLinks.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleLinkClick(item.id)}
+                className={`nav-link-underline cursor-pointer text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'is-active text-[var(--accent-blue)]'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--accent-blue)]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">

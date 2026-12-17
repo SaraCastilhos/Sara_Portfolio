@@ -51,6 +51,7 @@ export function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [activeCategory, setActiveCategory] = useState<CategoryRoute | null>(parseCategoryFromHash);
+  const [activeSection, setActiveSection] = useState<string>('sobre');
 
   const t = TRANSLATIONS[lang];
 
@@ -80,6 +81,35 @@ export function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    if (activeCategory !== null) {
+      setActiveSection('projetos');
+      return;
+    }
+
+    const sectionIds = ['sobre', 'projetos', 'habilidades', 'contato'];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [activeCategory]);
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
@@ -123,6 +153,7 @@ export function App() {
         onToggleLang={setLang}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        activeSection={activeSection}
         t={t.nav}
         onNavigateHome={handleNavigateHome}
       />
