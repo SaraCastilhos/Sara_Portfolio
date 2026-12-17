@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #EBF2F9;
+    --bg-alt: #DFECF7;
+    --bg-surface: #FFFFFF;
+
+    --accent-blue-dark: #1E4E8C;
+    --accent-blue-dark-hover: #173D6E;
+    --accent-blue-light: #3B82C4;
+    --accent-blue-tint: #E6F0FA;
+    --accent-blue-border: #B8D1EA;
+
+    --accent-rose: #C85A72;
+    --accent-rose-hover: #B0475E;
+    --accent-rose-tint: #FBEFF2;
+    --accent-rose-border: #EBC0CA;
+
+    --ink-primary: #132238;
+    --ink-secondary: #3E526A;
+    --ink-muted: #5F748D;
+
+    --border-subtle: #C8D9EA;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: #C7DFF6;
+    color: #132238;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1E4E8C;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.intro-editorial-bg {
+  background-color: #EBF2F9;
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(59, 130, 196, 0.14), transparent 38%),
+    radial-gradient(circle at 92% 14%, rgba(30, 78, 140, 0.14), transparent 42%);
+}
+
+.section-divider-blue {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-blue-border) 14%,
+    var(--accent-blue-border) 86%,
+    transparent 100%
+  );
+}
+
+.card-lift {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px -16px rgba(19, 34, 56, 0.18), 0 4px 12px -6px rgba(30, 78, 140, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-lift,
+  .card-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}
