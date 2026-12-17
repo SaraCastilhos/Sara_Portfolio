@@ -90,7 +90,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EBF2F9] text-[#132238]">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#182230]">
       <Navbar lang={lang} onToggleLang={setLang} t={t.nav} onNavigateHome={handleNavigateHome} />
       <main>
         {activeCategory ? (

@@ -2,26 +2,25 @@
 
 @layer base {
   :root {
-    --bg-canvas: #EBF2F9;
-    --bg-alt: #DFECF7;
-    --bg-surface: #FFFFFF;
+    --bg-canvas: #F7F8FA;
+    --bg-alt: #EEF2F6;
+    --bg-surface: #FCFDFE;
 
-    --accent-blue-dark: #1E4E8C;
-    --accent-blue-dark-hover: #173D6E;
-    --accent-blue-light: #3B82C4;
-    --accent-blue-tint: #E6F0FA;
-    --accent-blue-border: #B8D1EA;
+    --accent-slate: #365675;
+    --accent-slate-hover: #2A4560;
+    --accent-slate-tint: #EAF0F6;
+    --accent-slate-border: #C5D4E3;
 
-    --accent-rose: #C85A72;
-    --accent-rose-hover: #B0475E;
-    --accent-rose-tint: #FBEFF2;
-    --accent-rose-border: #EBC0CA;
+    --accent-terracotta: #B86472;
+    --accent-terracotta-hover: #9E505E;
+    --accent-terracotta-tint: #FAF0F2;
+    --accent-terracotta-border: #E8C5CB;
 
-    --ink-primary: #132238;
-    --ink-secondary: #3E526A;
-    --ink-muted: #5F748D;
+    --ink-primary: #182230;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
 
-    --border-subtle: #C8D9EA;
+    --border-subtle: #DDE3EC;
   }
 
   html {
@@ -41,12 +40,12 @@
   }
 
   ::selection {
-    background-color: #C7DFF6;
-    color: #132238;
+    background-color: #F2D7DC;
+    color: #182230;
   }
 
   :focus-visible {
-    outline: 2px solid #1E4E8C;
+    outline: 2px solid #365675;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -61,10 +60,10 @@
 }
 
 .intro-editorial-bg {
-  background-color: #EBF2F9;
+  background-color: #F7F8FA;
   background-image:
-    radial-gradient(circle at 8% 10%, rgba(59, 130, 196, 0.14), transparent 38%),
-    radial-gradient(circle at 92% 14%, rgba(30, 78, 140, 0.14), transparent 42%);
+    radial-gradient(circle at 92% 8%, rgba(54, 86, 117, 0.06), transparent 36%),
+    radial-gradient(circle at 6% 18%, rgba(184, 100, 114, 0.06), transparent 34%);
 }
 
 .section-divider-blue {
@@ -72,8 +71,8 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    var(--accent-blue-border) 14%,
-    var(--accent-blue-border) 86%,
+    var(--accent-slate-border) 14%,
+    var(--accent-slate-border) 86%,
     transparent 100%
   );
 }
@@ -87,7 +86,7 @@
 
 .card-lift:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 34px -16px rgba(19, 34, 56, 0.18), 0 4px 12px -6px rgba(30, 78, 140, 0.14);
+  box-shadow: 0 14px 30px -16px rgba(24, 34, 48, 0.14), 0 4px 10px -6px rgba(54, 86, 117, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -27,7 +27,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#C8D9EA] bg-[#EBF2F9]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#DDE3EC] bg-[#F7F8FA]/92 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           {navLinks.map((item) => (
@@ -35,7 +35,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
               key={item.id}
               type="button"
               onClick={() => handleLinkClick(item.id)}
-              className="cursor-pointer text-sm font-medium text-[#3E526A] transition-colors hover:text-[#1E4E8C]"
+              className="cursor-pointer text-sm font-medium text-[#475569] transition-colors hover:text-[#365675]"
             >
               {item.label}
             </button>
@@ -48,7 +48,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8D9EA] bg-white text-[#132238]"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DDE3EC] bg-[#FCFDFE] text-[#182230]"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -56,7 +56,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
 
         <div className="hidden items-center gap-2.5 md:flex">
           <div
-            className="inline-flex items-center rounded-full border border-[#C8D9EA] bg-white p-0.5 text-xs font-semibold"
+            className="inline-flex items-center rounded-full border border-[#DDE3EC] bg-[#FCFDFE] p-0.5 text-xs font-semibold"
             role="group"
             aria-label="Language switcher"
           >
@@ -65,8 +65,8 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
               onClick={() => onToggleLang('pt')}
               className={`cursor-pointer rounded-full px-2.5 py-1 transition-colors ${
                 lang === 'pt'
-                  ? 'bg-[#1E4E8C] text-white'
-                  : 'text-[#5F748D] hover:text-[#132238]'
+                  ? 'bg-[#365675] text-white'
+                  : 'text-[#64748B] hover:text-[#182230]'
               }`}
             >
               PT
@@ -76,8 +76,8 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
               onClick={() => onToggleLang('en')}
               className={`cursor-pointer rounded-full px-2.5 py-1 transition-colors ${
                 lang === 'en'
-                  ? 'bg-[#1E4E8C] text-white'
-                  : 'text-[#5F748D] hover:text-[#132238]'
+                  ? 'bg-[#365675] text-white'
+                  : 'text-[#64748B] hover:text-[#182230]'
               }`}
             >
               EN
@@ -89,7 +89,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C8D9EA] bg-white text-[#3E526A] transition-colors hover:border-[#1E4E8C] hover:bg-[#E6F0FA] hover:text-[#1E4E8C]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDE3EC] bg-[#FCFDFE] text-[#475569] transition-colors hover:border-[#365675] hover:bg-[#EAF0F6] hover:text-[#365675]"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -98,7 +98,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C8D9EA] bg-white text-[#3E526A] transition-colors hover:border-[#1E4E8C] hover:bg-[#E6F0FA] hover:text-[#1E4E8C]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDE3EC] bg-[#FCFDFE] text-[#475569] transition-colors hover:border-[#365675] hover:bg-[#EAF0F6] hover:text-[#365675]"
           >
             <Linkedin className="h-4 w-4" />
           </a>
@@ -106,7 +106,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
             href={PROFILE.resumePdf}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E4E8C] bg-[#1E4E8C] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#173D6E]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E8C5CB] bg-[#FAF0F2] px-3 py-1.5 text-xs font-semibold text-[#9E505E] transition-colors hover:border-[#B86472] hover:bg-[#F5E3E7]"
           >
             <FileText className="h-3.5 w-3.5" />
             {t.resume}
@@ -115,7 +115,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
 
         <div className="flex items-center gap-2 md:hidden">
           <div
-            className="inline-flex items-center rounded-full border border-[#C8D9EA] bg-white p-0.5 text-xs font-semibold"
+            className="inline-flex items-center rounded-full border border-[#DDE3EC] bg-[#FCFDFE] p-0.5 text-xs font-semibold"
             role="group"
             aria-label="Language switcher"
           >
@@ -123,7 +123,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
               type="button"
               onClick={() => onToggleLang('pt')}
               className={`cursor-pointer rounded-full px-2 py-0.5 ${
-                lang === 'pt' ? 'bg-[#1E4E8C] text-white' : 'text-[#5F748D]'
+                lang === 'pt' ? 'bg-[#365675] text-white' : 'text-[#64748B]'
               }`}
             >
               PT
@@ -132,7 +132,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
               type="button"
               onClick={() => onToggleLang('en')}
               className={`cursor-pointer rounded-full px-2 py-0.5 ${
-                lang === 'en' ? 'bg-[#1E4E8C] text-white' : 'text-[#5F748D]'
+                lang === 'en' ? 'bg-[#365675] text-white' : 'text-[#64748B]'
               }`}
             >
               EN
@@ -142,25 +142,25 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#C8D9EA] bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-[#DDE3EC] bg-[#FCFDFE] px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
             {navLinks.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.id)}
-                className="cursor-pointer rounded-lg px-2 py-1.5 text-left text-sm font-medium text-[#132238] hover:bg-[#EBF2F9]"
+                className="cursor-pointer rounded-lg px-2 py-1.5 text-left text-sm font-medium text-[#182230] hover:bg-[#EEF2F6]"
               >
                 {item.label}
               </button>
             ))}
           </nav>
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#C8D9EA] pt-4">
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#DDE3EC] pt-4">
             <a
               href={PROFILE.resumePdf}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E4E8C] px-3 py-1.5 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E8C5CB] bg-[#FAF0F2] px-3 py-1.5 text-xs font-semibold text-[#9E505E]"
             >
               <FileText className="h-3.5 w-3.5" />
               {t.resume}
@@ -169,7 +169,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8D9EA] bg-[#F5F9FD] px-3 py-1.5 text-xs font-medium text-[#3E526A]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE3EC] bg-[#F7F8FA] px-3 py-1.5 text-xs font-medium text-[#475569]"
             >
               <Github className="h-3.5 w-3.5" />
               GitHub
@@ -178,7 +178,7 @@ export function Navbar({ lang, onToggleLang, t, onNavigateHome }: NavbarProps) {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8D9EA] bg-[#F5F9FD] px-3 py-1.5 text-xs font-medium text-[#3E526A]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE3EC] bg-[#F7F8FA] px-3 py-1.5 text-xs font-medium text-[#475569]"
             >
               <Linkedin className="h-3.5 w-3.5" />
               LinkedIn

@@ -14,7 +14,7 @@ export function ProjectCard({ project, lang, t, onOpenDetails }: ProjectCardProp
   return (
     <article
       className={`card-lift group flex h-full flex-col overflow-hidden rounded-2xl border bg-white ${
-        project.featured ? 'border-[#93B9DF]' : 'border-[#C8D9EA]'
+        project.featured ? 'border-[#E8C5CB]' : 'border-[#DDE3EC]'
       }`}
     >
       <ProjectPreview variant={project.preview} />
@@ -25,7 +25,7 @@ export function ProjectCard({ project, lang, t, onOpenDetails }: ProjectCardProp
             {project.title[lang]}
           </h3>
           {project.badge && (
-            <span className="shrink-0 rounded-full border border-[#B8D1EA] bg-[#E6F0FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#1E4E8C]">
+            <span className="shrink-0 rounded-full border border-[#E8C5CB] bg-[#FAF0F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#9E505E]">
               {project.badge[lang]}
             </span>
           )}
@@ -53,7 +53,7 @@ export function ProjectCard({ project, lang, t, onOpenDetails }: ProjectCardProp
                 href={project.links.live}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg bg-[#1E4E8C] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#173D6E]"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#B86472] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#9E505E]"
               >
                 {t.liveBtn}
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -75,7 +75,7 @@ export function ProjectCard({ project, lang, t, onOpenDetails }: ProjectCardProp
                 href={project.links.figma}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#B8D1EA] bg-[#E6F0FA] px-2.5 py-1.5 text-xs font-medium text-[#1E4E8C] transition-colors hover:border-[#1E4E8C] hover:bg-[#D6E6F7]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#C5D4E3] bg-[#EAF0F6] px-2.5 py-1.5 text-xs font-medium text-[#2A4560] transition-colors hover:border-[#365675] hover:bg-[#DCE7F2]"
               >
                 <Figma className="h-3.5 w-3.5" />
                 {t.figmaBtn}
@@ -86,7 +86,7 @@ export function ProjectCard({ project, lang, t, onOpenDetails }: ProjectCardProp
           <button
             type="button"
             onClick={() => onOpenDetails(project)}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-[#3B82C4] transition-colors hover:bg-[#E6F0FA] hover:text-[#1E4E8C]"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-[#365675] transition-colors hover:bg-[#EAF0F6] hover:text-[#2A4560]"
           >
             <Info className="h-3.5 w-3.5" />
             {t.detailsBtn}

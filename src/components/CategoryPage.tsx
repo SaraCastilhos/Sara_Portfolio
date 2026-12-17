@@ -94,13 +94,13 @@ export function CategoryPage({
   );
 
   return (
-    <section className="min-h-[75vh] bg-[#DFECF7] py-10 sm:py-14">
+    <section className="min-h-[75vh] bg-[#EEF2F6] py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#B8D1EA] pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C5D4E3] pb-6">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#C8D9EA] bg-white px-4 py-2 text-sm font-semibold text-[#132238] transition-colors hover:border-[#1E4E8C] hover:bg-[#E6F0FA] hover:text-[#1E4E8C]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DDE3EC] bg-[#FCFDFE] px-4 py-2 text-sm font-semibold text-[#182230] transition-colors hover:border-[#365675] hover:bg-[#EAF0F6] hover:text-[#365675]"
           >
             <ArrowLeft className="h-4 w-4" />
             {t.backToHome}
@@ -118,8 +118,8 @@ export function CategoryPage({
                   onClick={() => onSelectCategory(tab.id)}
                   className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
                     isActive
-                      ? 'border-[#1E4E8C] bg-[#1E4E8C] text-white'
-                      : 'border-[#C8D9EA] bg-white text-[#3E526A] hover:border-[#3B82C4] hover:bg-[#E6F0FA] hover:text-[#1E4E8C]'
+                      ? 'border-[#365675] bg-[#365675] text-white'
+                      : 'border-[#DDE3EC] bg-[#FCFDFE] text-[#475569] hover:border-[#C5D4E3] hover:bg-[#EAF0F6] hover:text-[#365675]'
                   }`}
                 >
                   {tab.label}
@@ -133,7 +133,7 @@ export function CategoryPage({
           <p className="font-mono-tech text-xs font-medium uppercase tracking-wider text-[#B2577A]">
             {t.eyebrow}
           </p>
-          <h1 className="mt-2 font-serif-display text-3xl font-medium tracking-tight text-[#1D1E26] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#182230] sm:text-4xl">
             {currentMeta.title}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#525568] sm:text-base">

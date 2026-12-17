@@ -14,7 +14,7 @@ export function ContactSection({ t }: ContactSectionProps) {
       href: `mailto:${PROFILE.email}`,
       external: false,
       icon: Mail,
-      tint: 'light' as const,
+      tint: 'terracotta' as const,
     },
     {
       title: t.linkedinCardTitle,
@@ -22,7 +22,7 @@ export function ContactSection({ t }: ContactSectionProps) {
       href: PROFILE.linkedin,
       external: true,
       icon: Linkedin,
-      tint: 'sky' as const,
+      tint: 'slate' as const,
     },
     {
       title: t.githubCardTitle,
@@ -30,7 +30,7 @@ export function ContactSection({ t }: ContactSectionProps) {
       href: PROFILE.github,
       external: true,
       icon: Github,
-      tint: 'light' as const,
+      tint: 'slate' as const,
     },
     {
       title: t.resumeCardTitle,
@@ -38,34 +38,25 @@ export function ContactSection({ t }: ContactSectionProps) {
       href: PROFILE.resumePdf,
       external: true,
       icon: FileText,
-      tint: 'sky' as const,
+      tint: 'terracotta' as const,
     },
   ];
 
   return (
-    <footer id="contato" className="border-t border-[#C8D9EA] bg-[#EBF2F9] py-16 sm:py-20">
+    <footer id="contato" className="border-t border-[#DDE3EC] bg-[#EEF2F6] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#2D5E9E] bg-gradient-to-br from-[#1E4E8C] via-[#1B457C] to-[#153663] p-7 text-white shadow-[0_22px_46px_-22px_rgba(21,54,99,0.5)] sm:p-10">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[#6CB0F0]/22 blur-3xl"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#3B82C4]/22 blur-3xl"
-          />
-
-          <div className="relative max-w-2xl">
-            <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#A8D1F8]">
+        <div className="rounded-3xl border border-[#C5D4E3] bg-[#FCFDFE] p-7 shadow-[0_14px_34px_-24px_rgba(24,34,48,0.16)] sm:p-10">
+          <div className="max-w-2xl">
+            <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#B86472]">
               {t.eyebrow}
             </p>
-            <h2 className="mt-2 font-serif-display text-2xl font-medium tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#182230] sm:text-3xl">
               {t.heading}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#D6E6F7] sm:text-base">{t.subtitle}</p>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-base">{t.subtitle}</p>
           </div>
 
-          <div className="relative mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {cards.map((card) => {
               const Icon = card.icon;
               return (
@@ -74,23 +65,23 @@ export function ContactSection({ t }: ContactSectionProps) {
                   href={card.href}
                   target={card.external ? '_blank' : undefined}
                   rel={card.external ? 'noreferrer' : undefined}
-                  className="card-lift group flex flex-col justify-between rounded-2xl border border-white/18 bg-white/10 p-4 backdrop-blur-xs transition-colors hover:border-[#A8D1F8]/65 hover:bg-white/16"
+                  className="card-lift group flex flex-col justify-between rounded-2xl border border-[#DDE3EC] bg-[#F7F8FA] p-4 transition-colors hover:border-[#365675] hover:bg-[#FCFDFE]"
                 >
                   <div className="flex items-center justify-between">
                     <span
                       className={`flex h-9 w-9 items-center justify-center rounded-xl border ${
-                        card.tint === 'light'
-                          ? 'border-[#A8D1F8]/40 bg-[#A8D1F8]/18 text-[#E0F0FF]'
-                          : 'border-white/25 bg-white/14 text-white'
+                        card.tint === 'terracotta'
+                          ? 'border-[#E8C5CB] bg-[#FAF0F2] text-[#9E505E]'
+                          : 'border-[#C5D4E3] bg-[#EAF0F6] text-[#365675]'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#A8D1F8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                    <ArrowUpRight className="h-4 w-4 text-[#64748B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#365675]" />
                   </div>
                   <div className="mt-4">
-                    <div className="text-xs font-medium text-[#C2DBF5]">{card.title}</div>
-                    <div className="mt-0.5 break-all text-sm font-semibold text-white">
+                    <div className="text-xs font-medium text-[#64748B]">{card.title}</div>
+                    <div className="mt-0.5 break-all text-sm font-semibold text-[#182230]">
                       {card.action}
                     </div>
                   </div>

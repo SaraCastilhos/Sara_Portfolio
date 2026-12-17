@@ -36,14 +36,14 @@ export function ProjectModal({ project, lang, t, onClose }: ProjectModalProps) {
         className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#EAE6EC] bg-white p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#B8D1EA] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#C5D4E3] pb-4">
           <div>
             {project.badge && (
-              <span className="mb-2 inline-block rounded-full border border-[#B8D1EA] bg-[#E6F0FA] px-2.5 py-0.5 text-xs font-semibold text-[#1E4E8C]">
+              <span className="mb-2 inline-block rounded-full border border-[#E8C5CB] bg-[#FAF0F2] px-2.5 py-0.5 text-xs font-semibold text-[#9E505E]">
                 {project.badge[lang]}
               </span>
             )}
-            <h3 id="project-modal-title" className="font-serif-display text-2xl font-medium text-[#132238]">
+            <h3 id="project-modal-title" className="text-2xl font-bold text-[#182230]">
               {project.title[lang]}
             </h3>
           </div>
@@ -81,27 +81,27 @@ export function ProjectModal({ project, lang, t, onClose }: ProjectModalProps) {
           )}
 
           <div>
-            <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#1E4E8C]">
+            <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#365675]">
               {t.modal.context}
             </h4>
-            <p className="mt-1.5 text-[#132238]">{project.context[lang]}</p>
+            <p className="mt-1.5 text-[#182230]">{project.context[lang]}</p>
           </div>
 
           <div>
-            <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#1E4E8C]">
+            <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#365675]">
               {t.modal.whatWasBuilt}
             </h4>
-            <p className="mt-1.5 text-[#3E526A]">{project.whatWasBuilt[lang]}</p>
+            <p className="mt-1.5 text-[#475569]">{project.whatWasBuilt[lang]}</p>
           </div>
 
           <div>
-            <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#3B82C4]">
+            <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#9E505E]">
               {t.modal.highlights}
             </h4>
             <ul className="mt-2 space-y-2">
               {project.highlights[lang].map((point) => (
-                <li key={point} className="flex items-start gap-2 text-[#132238]">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3B82C4]" />
+                <li key={point} className="flex items-start gap-2 text-[#182230]">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B86472]" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -134,7 +134,7 @@ export function ProjectModal({ project, lang, t, onClose }: ProjectModalProps) {
                   href={project.links.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E4E8C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#173D6E]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#B86472] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#9E505E]"
                 >
                   {t.liveBtn}
                   <ArrowUpRight className="h-3.5 w-3.5" />
