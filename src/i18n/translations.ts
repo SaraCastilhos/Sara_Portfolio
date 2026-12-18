@@ -118,7 +118,6 @@ export interface Translations {
     eyebrow: string;
     heading: string;
     subtitle: string;
-    availabilityNote: string;
     emailLabel: string;
     linkedinLabel: string;
     githubLabel: string;
@@ -321,7 +320,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       heading: 'Vamos conversar?',
       subtitle:
         'Estou em busca de uma oportunidade de estágio na área de Tecnologia da Informação, com disponibilidade integral e vontade de aprender e contribuir em diferentes frentes.',
-      availabilityNote: 'Igrejinha / Vale do Paranhana (RS) · Estágio em TI',
       emailLabel: 'E-mail direto',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
@@ -522,7 +520,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       heading: "Let's talk?",
       subtitle:
         'I am looking for an internship opportunity in Information Technology, with full-time availability and enthusiasm to learn and contribute across different areas.',
-      availabilityNote: 'Igrejinha / Vale do Paranhana (RS, Brazil) · IT Internship',
       emailLabel: 'Direct Email',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',

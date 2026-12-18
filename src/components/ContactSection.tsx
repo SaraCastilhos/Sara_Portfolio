@@ -115,10 +115,6 @@ export function ContactSection({ t, backToTopLabel }: ContactSectionProps) {
                   );
                 })}
               </div>
-
-              <p className="mt-4 font-mono-tech text-xs text-[#8EA2BE]">
-                {t.availabilityNote}
-              </p>
             </div>
           </div>
         </Reveal>
