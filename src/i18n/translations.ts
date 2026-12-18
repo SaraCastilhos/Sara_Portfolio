@@ -41,7 +41,8 @@ export interface Translations {
     experienceCompany: string;
     experienceBullets: string[];
     eventsTitle: string;
-    events: { name: string; detail: string }[];
+    eventCertLink: string;
+    events: { name: string; detail: string; certUrl?: string }[];
     languagesTitle: string;
     englishLabel: string;
     englishDetail: string;
@@ -133,11 +134,36 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Cadastro de orçamentos no sistema da empresa, emissão de notas fiscais e apoio administrativo.',
       ],
       eventsTitle: 'Eventos & Hackathons',
+      eventCertLink: 'Ver certificado',
       events: [
-        { name: 'Hackatime 2026', detail: 'Desenvolvimento e apresentação de soluções em equipe.' },
-        { name: 'Ecovalor 2026', detail: 'Hackathon focado em resolução de problemas e trabalho colaborativo.' },
-        { name: 'Gramado Summit 2026', detail: 'Evento de inovação, tecnologia e empreendedorismo.' },
-        { name: 'Elas na TI 2026', detail: 'Encontro de tecnologia, networking e participação de mulheres na área.' },
+        {
+          name: 'Hackatime 2026',
+          detail: 'Desenvolvimento e apresentação de soluções em equipe.',
+          certUrl: 'https://drive.google.com/file/d/161vn5yvOeHiXw2aPDcy4jhF45Nl0NNji/view?usp=drivesdk',
+        },
+        {
+          name: 'Ecovalor 2026',
+          detail: 'Hackathon focado em resolução de problemas e trabalho colaborativo.',
+          certUrl: 'https://drive.google.com/file/d/1ai1cWB4lkojtNXqSrBUwIweZ2HgJN8g-/view?usp=drivesdk',
+        },
+        {
+          name: 'Gramado Summit 2026',
+          detail: 'Evento de inovação, tecnologia e empreendedorismo.',
+          certUrl: 'https://drive.google.com/file/d/1_TJ4H1PRZB5XV0APyh-VKDMvS-am1CPh/view?usp=drivesdk',
+        },
+        {
+          name: 'Elas na TI 2026',
+          detail: 'Encontro de tecnologia, networking e participação de mulheres na área.',
+          certUrl: 'https://drive.google.com/file/d/1pNfuGeMWACzHyAt0l4wuGUnzPpGdbV2i/view?usp=sharing',
+        },
+        {
+          name: 'Taquara Summit 2026',
+          detail: 'Evento regional de inovação, tecnologia e empreendedorismo.',
+        },
+        {
+          name: 'Meetup de Devs do Vale do Paranhana (9ª ed.)',
+          detail: 'Encontro da comunidade de desenvolvedores na FACCAT (Taquara/RS), set. 2026.',
+        },
       ],
       languagesTitle: 'Idiomas',
       englishLabel: 'Inglês — Nível B2 (Intermediário)',
@@ -257,11 +283,36 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Entered quotes into the company system, issued invoices, and provided daily administrative support.',
       ],
       eventsTitle: 'Events & Hackathons',
+      eventCertLink: 'View certificate',
       events: [
-        { name: 'Hackatime 2026', detail: 'Team-based solution development and pitching.' },
-        { name: 'Ecovalor 2026', detail: 'Collaborative problem-solving hackathon.' },
-        { name: 'Gramado Summit 2026', detail: 'Innovation, technology, and entrepreneurship conference.' },
-        { name: 'Elas na TI 2026', detail: 'Technology, networking, and women-in-tech gathering.' },
+        {
+          name: 'Hackatime 2026',
+          detail: 'Team-based solution development and pitching.',
+          certUrl: 'https://drive.google.com/file/d/161vn5yvOeHiXw2aPDcy4jhF45Nl0NNji/view?usp=drivesdk',
+        },
+        {
+          name: 'Ecovalor 2026',
+          detail: 'Collaborative problem-solving hackathon.',
+          certUrl: 'https://drive.google.com/file/d/1ai1cWB4lkojtNXqSrBUwIweZ2HgJN8g-/view?usp=drivesdk',
+        },
+        {
+          name: 'Gramado Summit 2026',
+          detail: 'Innovation, technology, and entrepreneurship conference.',
+          certUrl: 'https://drive.google.com/file/d/1_TJ4H1PRZB5XV0APyh-VKDMvS-am1CPh/view?usp=drivesdk',
+        },
+        {
+          name: 'Elas na TI 2026',
+          detail: 'Technology, networking, and women-in-tech gathering.',
+          certUrl: 'https://drive.google.com/file/d/1pNfuGeMWACzHyAt0l4wuGUnzPpGdbV2i/view?usp=sharing',
+        },
+        {
+          name: 'Taquara Summit 2026',
+          detail: 'Regional innovation, technology, and entrepreneurship conference.',
+        },
+        {
+          name: 'Meetup de Devs do Vale do Paranhana (9th ed.)',
+          detail: 'Local developer community meetup at FACCAT (Taquara/RS), Sep 2026.',
+        },
       ],
       languagesTitle: 'Languages',
       englishLabel: 'English — B2 Upper Intermediate',

@@ -213,10 +213,25 @@ export function IntroSection({ hero, about }: IntroSectionProps) {
                 {about.events.map((ev) => (
                   <div
                     key={ev.name}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] p-3.5 transition-colors hover:border-[var(--accent-blue-border)]"
+                    className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] p-3.5 transition-colors hover:border-[var(--accent-blue-border)]"
                   >
-                    <div className="text-sm font-semibold text-[var(--ink-primary)]">{ev.name}</div>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{ev.detail}</p>
+                    <div>
+                      <div className="text-sm font-semibold text-[var(--ink-primary)]">{ev.name}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{ev.detail}</p>
+                    </div>
+                    {ev.certUrl && (
+                      <div className="mt-2.5 border-t border-[var(--border-subtle)]/60 pt-2">
+                        <a
+                          href={ev.certUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-rose)] hover:underline"
+                        >
+                          {about.eventCertLink}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
