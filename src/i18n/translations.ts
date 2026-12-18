@@ -33,9 +33,8 @@ export interface Translations {
     backToTop: string;
   };
   hero: {
-    headlineLine1: string;
-    headlineAccent: string;
-    name: string;
+    nameFirstLine: string;
+    nameSecondLine: string;
     role: string;
     intro: string;
     primaryCta: string;
@@ -140,9 +139,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       backToTop: 'Voltar ao topo',
     },
     hero: {
-      headlineLine1: 'Curiosidade para investigar,',
-      headlineAccent: 'cuidado para construir.',
-      name: 'Sara Amabili Castilhos',
+      nameFirstLine: 'Sara Amabili',
+      nameSecondLine: 'Castilhos',
       role: 'Estudante de Técnico em Informática · CIMOL',
       intro:
         'Aprender na prática, organizar cada etapa e transformar ideias em sistemas e interfaces claras. Reúno aqui os projetos, protótipos e estudos que venho criando ao longo da minha formação técnica em tecnologia.',
@@ -340,9 +338,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       backToTop: 'Back to top',
     },
     hero: {
-      headlineLine1: 'Curiosity to explore,',
-      headlineAccent: 'craft to build.',
-      name: 'Sara Amabili Castilhos',
+      nameFirstLine: 'Sara Amabili',
+      nameSecondLine: 'Castilhos',
       role: 'IT Technician Student · CIMOL',
       intro:
         'Learning hands-on, keeping every stage organized, and turning real problems into clear software and interfaces. Here I gather the projects, prototypes, and studies built throughout my technical IT journey.',

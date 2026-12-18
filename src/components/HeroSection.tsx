@@ -76,40 +76,35 @@ export function HeroSection({ hero }: HeroSectionProps) {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left editorial column */}
           <div className="lg:col-span-7">
-            <h1 className="font-serif-display text-[2.45rem] leading-[1.06] font-medium tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[3.35rem] lg:text-[3.75rem]">
-              <span className="hero-mask block">
+            <p className="animate-page-enter font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--accent-blue)]">
+              {hero.role}
+            </p>
+
+            <h1 className="mt-4 font-serif-display text-[2.85rem] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[3.75rem] lg:text-[4.25rem]">
+              <span className="hero-mask">
                 <span className="hero-mask-inner" style={{ animationDelay: '60ms' }}>
-                  {hero.headlineLine1}
+                  {hero.nameFirstLine}
                 </span>
-              </span>
-              <span className="hero-mask mt-1 block">
+              </span>{' '}
+              <span className="hero-mask mt-0.5">
                 <span
                   className="hero-mask-inner italic text-[var(--accent-rose)]"
-                  style={{ animationDelay: '160ms' }}
+                  style={{ animationDelay: '150ms' }}
                 >
-                  {hero.headlineAccent}
+                  {hero.nameSecondLine}
                 </span>
               </span>
             </h1>
 
-            {/* Prominent name + role with editorial hairline */}
             <div
-              className="animate-page-enter mt-7 flex items-start gap-4 border-l-2 border-[var(--accent-blue)] pl-4"
-              style={{ animationDelay: '240ms' }}
-            >
-              <div>
-                <p className="text-lg font-bold tracking-tight text-[var(--ink-primary)] sm:text-xl">
-                  {hero.name}
-                </p>
-                <p className="mt-0.5 font-mono-tech text-xs text-[var(--accent-blue)] sm:text-[13px]">
-                  {hero.role}
-                </p>
-              </div>
-            </div>
+              aria-hidden="true"
+              className="animate-page-enter mt-7 h-px w-16 bg-[var(--accent-blue)]"
+              style={{ animationDelay: '220ms' }}
+            />
 
             <p
-              className="animate-page-enter mt-6 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base"
-              style={{ animationDelay: '300ms' }}
+              className="animate-page-enter mt-6 max-w-xl text-base leading-[1.72] text-[var(--ink-secondary)] sm:text-[17px]"
+              style={{ animationDelay: '280ms' }}
             >
               {hero.intro}
             </p>

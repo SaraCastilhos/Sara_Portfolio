@@ -244,8 +244,7 @@
 /* Hero editorial mask reveal */
 .hero-mask {
   overflow: hidden;
-  display: inline-block;
-  vertical-align: bottom;
+  display: block;
 }
 
 .hero-mask-inner {
