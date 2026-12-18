@@ -61,7 +61,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
     <section
       id="topo"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[var(--bg-canvas)] pt-10 pb-14 transition-colors duration-200 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
+      className="relative overflow-hidden bg-[var(--bg-canvas)] pt-10 pb-14 transition-colors duration-200 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20"
     >
       {/* Subtle architectural grid backdrop */}
       <div aria-hidden="true" className="hero-editorial-grid pointer-events-none absolute inset-0 opacity-75" />
@@ -73,9 +73,9 @@ export function HeroSection({ hero }: HeroSectionProps) {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left editorial column */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             <p className="animate-page-enter font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--accent-blue)]">
               {hero.role}
             </p>
@@ -175,19 +175,19 @@ export function HeroSection({ hero }: HeroSectionProps) {
           </div>
 
           {/* Right layered editorial portrait with subtle parallax */}
-          <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[400px]">
-            <div className="relative pb-8 pl-4 sm:pl-6">
+          <div className="relative mx-auto w-full max-w-[250px] sm:max-w-[275px] lg:col-span-4 lg:ml-auto lg:mr-0 lg:max-w-[290px]">
+            <div className="relative pb-6 pl-3 sm:pl-5">
               {/* Back offset architectural frame (moves opposite direction) */}
               <div
                 aria-hidden="true"
                 style={{
                   transform: `translate3d(${frameShiftX}px, ${frameShiftY}px, 0)`,
                 }}
-                className="pointer-events-none absolute top-4 right-0 bottom-4 left-9 rounded-[1.75rem] border border-[var(--accent-blue-border)] bg-[var(--accent-blue-tint)]/40 transition-transform duration-300 ease-out"
+                className="pointer-events-none absolute top-3 right-0 bottom-3 left-7 rounded-[1.5rem] border border-[var(--accent-blue-border)] bg-[var(--accent-blue-tint)]/40 transition-transform duration-300 ease-out"
               >
                 {/* Drafting corner crosshair marks */}
-                <span className="absolute -top-2 -right-2 h-4 w-4 border-t-2 border-r-2 border-[var(--accent-rose)]" />
-                <span className="absolute -bottom-2 -left-2 h-4 w-4 border-b-2 border-l-2 border-[var(--accent-blue)]" />
+                <span className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 border-t-2 border-r-2 border-[var(--accent-rose)]" />
+                <span className="absolute -bottom-1.5 -left-1.5 h-3.5 w-3.5 border-b-2 border-l-2 border-[var(--accent-blue)]" />
               </div>
 
               {/* Main portrait frame */}
@@ -196,9 +196,9 @@ export function HeroSection({ hero }: HeroSectionProps) {
                   transform: `translate3d(${photoShiftX}px, ${photoShiftY}px, 0)`,
                   boxShadow: 'var(--card-shadow)',
                 }}
-                className="relative z-10 overflow-hidden rounded-[1.5rem] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 transition-transform duration-300 ease-out"
+                className="relative z-10 overflow-hidden rounded-[1.35rem] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 transition-transform duration-300 ease-out"
               >
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.1rem] bg-[var(--bg-alt)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1rem] bg-[var(--bg-alt)]">
                   <img
                     src={PROFILE.photo}
                     alt={hero.photoAlt}
@@ -207,7 +207,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
                   {/* Subtle editorial bottom vignette for legibility */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0F1D33]/25 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0F1D33]/25 to-transparent"
                   />
                 </div>
               </div>
@@ -218,18 +218,18 @@ export function HeroSection({ hero }: HeroSectionProps) {
                   transform: `translate3d(${badgeShiftX}px, ${badgeShiftY}px, 0)`,
                   boxShadow: 'var(--card-shadow)',
                 }}
-                className="relative z-20 -mt-10 mr-8 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-4 py-3.5 backdrop-blur-md transition-transform duration-300 ease-out sm:-ml-4"
+                className="relative z-20 -mt-7 mr-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-3.5 py-2.5 backdrop-blur-md transition-transform duration-300 ease-out sm:-ml-4"
               >
                 <div className="flex items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="relative flex h-2 w-2 shrink-0">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-rose)] opacity-60" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-rose)]" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-rose)]" />
                   </span>
-                  <span className="text-xs font-bold tracking-tight text-[var(--ink-primary)]">
+                  <span className="text-[11px] font-bold tracking-tight text-[var(--ink-primary)]">
                     {hero.photoCaptionTitle}
                   </span>
                 </div>
-                <p className="mt-1 font-mono-tech text-[11px] leading-snug text-[var(--ink-muted)]">
+                <p className="mt-0.5 font-mono-tech text-[10px] leading-snug text-[var(--ink-muted)]">
                   {hero.photoCaptionDetail}
                 </p>
               </div>
