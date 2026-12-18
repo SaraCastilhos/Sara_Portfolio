@@ -120,9 +120,9 @@ export function IntroSection({ hero, about }: IntroSectionProps) {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-5 lg:grid-cols-12">
-          <Reveal delayMs={60} className="space-y-5 lg:col-span-5">
-            <div className="card-lift rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <div className="mt-6 grid gap-5 lg:grid-cols-3">
+          <Reveal delayMs={60} className="h-full">
+            <div className="card-lift h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
               <div className="flex items-center justify-between gap-2 border-b border-[var(--accent-blue-border)] pb-3">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
                   <GraduationCap className="h-4 w-4 text-[var(--accent-blue)]" />
@@ -137,8 +137,38 @@ export function IntroSection({ hero, about }: IntroSectionProps) {
               </h2>
               <p className="mt-1 text-sm text-[var(--ink-secondary)]">{about.educationSchool}</p>
             </div>
+          </Reveal>
 
-            <div className="card-lift rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <Reveal delayMs={100} className="h-full">
+            <div className="card-lift h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--accent-blue-border)] pb-3">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
+                  <Briefcase className="h-4 w-4 text-[var(--accent-rose)]" />
+                  {about.experienceTitle}
+                </div>
+                <span className="font-mono-tech text-xs text-[var(--ink-secondary)]">
+                  {about.experiencePeriod}
+                </span>
+              </div>
+              <h2 className="mt-3.5 text-base font-semibold text-[var(--ink-primary)]">
+                {about.experienceRole}
+              </h2>
+              <p className="mt-0.5 text-sm font-medium text-[var(--accent-rose)]">
+                {about.experienceCompany}
+              </p>
+              <ul className="mt-3 space-y-1.5 text-sm text-[var(--ink-secondary)]">
+                {about.experienceBullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-blue)]" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={140} className="h-full">
+            <div className="card-lift h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
               <div className="flex items-center gap-2 border-b border-[var(--accent-blue-border)] pb-3 text-sm font-semibold text-[var(--ink-primary)]">
                 <Globe className="h-4 w-4 text-[var(--accent-blue)]" />
                 {about.languagesTitle}
@@ -176,68 +206,42 @@ export function IntroSection({ hero, about }: IntroSectionProps) {
               </div>
             </div>
           </Reveal>
-
-          <Reveal delayMs={120} className="space-y-5 lg:col-span-7">
-            <div className="card-lift rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--accent-blue-border)] pb-3">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
-                  <Briefcase className="h-4 w-4 text-[var(--accent-rose)]" />
-                  {about.experienceTitle}
-                </div>
-                <span className="font-mono-tech text-xs text-[var(--ink-secondary)]">
-                  {about.experiencePeriod}
-                </span>
-              </div>
-              <h2 className="mt-3.5 text-base font-semibold text-[var(--ink-primary)]">
-                {about.experienceRole}
-              </h2>
-              <p className="mt-0.5 text-sm font-medium text-[var(--accent-rose)]">
-                {about.experienceCompany}
-              </p>
-              <ul className="mt-3 space-y-1.5 text-sm text-[var(--ink-secondary)]">
-                {about.experienceBullets.map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-blue)]" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="card-lift rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-              <div className="flex items-center gap-2 border-b border-[var(--accent-blue-border)] pb-3 text-sm font-semibold text-[var(--ink-primary)]">
-                <Award className="h-4 w-4 text-[var(--accent-blue)]" />
-                {about.eventsTitle}
-              </div>
-              <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
-                {about.events.map((ev) => (
-                  <div
-                    key={ev.name}
-                    className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] p-3.5 transition-colors hover:border-[var(--accent-blue-border)]"
-                  >
-                    <div>
-                      <div className="text-sm font-semibold text-[var(--ink-primary)]">{ev.name}</div>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{ev.detail}</p>
-                    </div>
-                    {ev.certUrl && (
-                      <div className="mt-2.5 border-t border-[var(--border-subtle)]/60 pt-2">
-                        <a
-                          href={ev.certUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-rose)] hover:underline"
-                        >
-                          {about.eventCertLink}
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
         </div>
+
+        <Reveal delayMs={160} className="mt-5">
+          <div className="card-lift rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div className="flex items-center gap-2 border-b border-[var(--accent-blue-border)] pb-3 text-sm font-semibold text-[var(--ink-primary)]">
+              <Award className="h-4 w-4 text-[var(--accent-blue)]" />
+              {about.eventsTitle}
+            </div>
+            <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {about.events.map((ev) => (
+                <div
+                  key={ev.name}
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] p-3.5 transition-colors hover:border-[var(--accent-blue-border)]"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-[var(--ink-primary)]">{ev.name}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{ev.detail}</p>
+                  </div>
+                  {ev.certUrl && (
+                    <div className="mt-2.5 border-t border-[var(--border-subtle)]/60 pt-2">
+                      <a
+                        href={ev.certUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-rose)] hover:underline"
+                      >
+                        {about.eventCertLink}
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
