@@ -73,9 +73,9 @@ export function HeroSection({ hero }: HeroSectionProps) {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-10">
           {/* Left editorial column */}
-          <div className="lg:col-span-8">
+          <div className="md:col-span-7 lg:col-span-8">
             <p className="animate-page-enter font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--accent-blue)]">
               {hero.role}
             </p>
@@ -175,7 +175,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
           </div>
 
           {/* Right layered editorial portrait with subtle parallax */}
-          <div className="relative mx-auto w-full max-w-[250px] sm:max-w-[275px] lg:col-span-4 lg:ml-auto lg:mr-0 lg:max-w-[290px]">
+          <div className="relative mx-auto w-full max-w-[250px] sm:max-w-[275px] md:col-span-5 md:ml-auto md:mr-0 md:max-w-[270px] lg:col-span-4 lg:max-w-[290px]">
             <div className="relative pb-6 pl-3 sm:pl-5">
               {/* Back offset architectural frame (moves opposite direction) */}
               <div
