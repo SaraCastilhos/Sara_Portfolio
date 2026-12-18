@@ -378,6 +378,7 @@ export const PROJECTS: Project[] = [
     },
     stack: ['Figma', 'HTML5', 'CSS3', 'Bootstrap 5'],
     links: {
+      live: 'https://saracastilhos.github.io/Morary_Projeto-de-Empreendedorismo/',
       github: 'https://github.com/SaraCastilhos/Morary_Projeto-de-Empreendedorismo',
       figma: 'https://www.figma.com/design/JLa9DFsmveB3YivEtI7zUt/Morary?t=TRY0P1ZoOsCxVlT7-0',
     },
