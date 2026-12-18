@@ -25,6 +25,10 @@ export const PROJECTS: Project[] = [
       pt: 'TCC · Destaque',
       en: 'Capstone · Featured',
     },
+    formatLabel: {
+      pt: 'Plataforma Full-Stack',
+      en: 'Full-Stack Platform',
+    },
     summary: {
       pt: 'Plataforma com teste vocacional RIASEC sem cadastro obrigatório, guia de profissões (CBO/Novo CAGED), cursos regionais e comunidade.',
       en: 'Career guidance platform featuring an open RIASEC vocational test, an occupation guide (CBO/Novo CAGED data), regional courses, and community.',
@@ -55,6 +59,7 @@ export const PROJECTS: Project[] = [
       github: 'https://github.com/SaraCastilhos/INOVA_v2',
     },
     preview: 'inova',
+    presentation: 'spotlight',
     image: '/images/projects/inova.png',
   },
   {
@@ -68,6 +73,10 @@ export const PROJECTS: Project[] = [
     badge: {
       pt: 'Projeto Integrador · QA',
       en: 'Integrative Project · QA',
+    },
+    formatLabel: {
+      pt: 'Sistema Web & QA',
+      en: 'Web System & QA',
     },
     summary: {
       pt: 'Sistema hospitalar com pesquisa por QR Code, ouvidoria, tela pública e painel de indicadores, validado com testes automatizados.',
@@ -99,7 +108,17 @@ export const PROJECTS: Project[] = [
       github: 'https://github.com/SaraCastilhos/Sistema-de-Pesquisa-de-Satisfacao',
     },
     preview: 'fhdod',
+    presentation: 'wide',
     image: '/images/projects/fhdod.png',
+    imageLabel: {
+      pt: 'Painel de Experiência',
+      en: 'Experience Panel',
+    },
+    secondaryImage: '/images/projects/fhdod-survey.png',
+    secondaryImageLabel: {
+      pt: 'Pesquisa do Paciente',
+      en: 'Patient Survey',
+    },
   },
   {
     id: 'tmdb-movies',
@@ -108,6 +127,10 @@ export const PROJECTS: Project[] = [
       en: 'Movie Catalog (TMDB)',
     },
     category: 'web',
+    formatLabel: {
+      pt: 'Front-end · API Externa',
+      en: 'Front-end · External API',
+    },
     summary: {
       pt: 'Aplicação React integrada à API do TMDB com busca em tempo real, filtro por categorias, favoritos e comentários.',
       en: 'React application consuming the TMDB API with real-time search, category filtering, favorites list, and user comments.',
@@ -138,6 +161,7 @@ export const PROJECTS: Project[] = [
       github: 'https://github.com/SaraCastilhos/api-filme-react',
     },
     preview: 'movies',
+    presentation: 'standard',
     image: '/images/projects/movies.png',
   },
   {
@@ -147,6 +171,10 @@ export const PROJECTS: Project[] = [
       en: 'MVC Product System with Auth',
     },
     category: 'web',
+    formatLabel: {
+      pt: 'Arquitetura MVC · SSR',
+      en: 'MVC Architecture · SSR',
+    },
     summary: {
       pt: 'CRUD completo de produtos com login por sessão e controle de acesso estruturado na arquitetura MVC.',
       en: 'Full product CRUD with session-based authentication and role/access control structured in MVC architecture.',
@@ -177,6 +205,7 @@ export const PROJECTS: Project[] = [
       github: 'https://github.com/SaraCastilhos/mvc-projeto-completo',
     },
     preview: 'mvc',
+    presentation: 'standard',
     image: '/images/projects/mvc.png',
   },
   {
@@ -186,6 +215,10 @@ export const PROJECTS: Project[] = [
       en: 'Eventhub — Event Management',
     },
     category: 'web',
+    formatLabel: {
+      pt: 'Aplicação Web · Regras de Negócio',
+      en: 'Web App · Business Rules',
+    },
     summary: {
       pt: 'Aplicação para organização de eventos e inscrições com autenticação de usuários e controle automático de vagas.',
       en: 'Web application for event organization and registrations featuring user login and automated capacity control.',
@@ -215,6 +248,7 @@ export const PROJECTS: Project[] = [
       github: 'https://github.com/SaraCastilhos/Eventhub',
     },
     preview: 'eventhub',
+    presentation: 'standard',
   },
 
   // 2. Back-end & Lógica
@@ -229,6 +263,10 @@ export const PROJECTS: Project[] = [
     badge: {
       pt: 'Lógica & Algoritmos',
       en: 'Logic & Algorithms',
+    },
+    formatLabel: {
+      pt: 'Terminal Interativo · C',
+      en: 'Interactive Terminal · C',
     },
     summary: {
       pt: 'Jogo de aventura em texto no terminal com exploração de salas, sistema de inventário, enigmas com validação de strings e múltiplos finais.',
@@ -254,11 +292,15 @@ export const PROJECTS: Project[] = [
         'Multiple endings driven by player decisions and collected items',
       ],
     },
-    stack: ['C', 'Terminal UI', 'Estruturas de Dados'],
+    stack: {
+      pt: ['C', 'Terminal UI', 'Estruturas de Dados'],
+      en: ['C', 'Terminal UI', 'Data Structures'],
+    },
     links: {
       github: 'https://github.com/SaraCastilhos/RPG-fuga-da-masmorra',
     },
     preview: 'rpg',
+    presentation: 'terminal',
   },
   {
     id: 'api-redesocial',
@@ -267,6 +309,10 @@ export const PROJECTS: Project[] = [
       en: 'REST API — Social Network',
     },
     category: 'backend',
+    formatLabel: {
+      pt: 'Back-end · MongoDB + JWT',
+      en: 'Back-end · MongoDB + JWT',
+    },
     summary: {
       pt: 'API RESTful para rede social com autenticação via JWT, documentação interativa em Swagger e persistência em MongoDB.',
       en: 'RESTful social network API featuring JWT authentication, interactive Swagger documentation, and MongoDB persistence.',
@@ -296,6 +342,7 @@ export const PROJECTS: Project[] = [
       github: 'https://github.com/SaraCastilhos/api_redesocial',
     },
     preview: 'api-social',
+    presentation: 'api',
   },
   {
     id: 'api-loja-mysql',
@@ -304,6 +351,10 @@ export const PROJECTS: Project[] = [
       en: 'REST API — E-commerce Store (MySQL)',
     },
     category: 'backend',
+    formatLabel: {
+      pt: 'Back-end · Migração SQL',
+      en: 'Back-end · SQL Migration',
+    },
     summary: {
       pt: 'API de e-commerce com autenticação JWT e Swagger, migrada de MongoDB para banco relacional MySQL.',
       en: 'E-commerce REST API with JWT authentication and Swagger, migrated from MongoDB to a relational MySQL database.',
@@ -333,6 +384,7 @@ export const PROJECTS: Project[] = [
       github: 'https://github.com/SaraCastilhos/api-loja-mysql',
     },
     preview: 'api-store',
+    presentation: 'api',
   },
 
   // 3. UI/UX & Protótipos
@@ -347,6 +399,10 @@ export const PROJECTS: Project[] = [
     badge: {
       pt: 'Em evolução · Futura Extensão',
       en: 'Evolving · Upcoming Extension',
+    },
+    formatLabel: {
+      pt: 'UI/UX & Landing Page',
+      en: 'UI/UX & Landing Page',
     },
     summary: {
       pt: 'Landing page e protótipo no Figma para projeto de Empreendedorismo com identidade acolhedora — próximo passo: transformar em extensão de navegador.',
@@ -383,6 +439,7 @@ export const PROJECTS: Project[] = [
       figma: 'https://www.figma.com/design/JLa9DFsmveB3YivEtI7zUt/Morary?t=TRY0P1ZoOsCxVlT7-0',
     },
     preview: 'morary',
+    presentation: 'wide',
     image: '/images/projects/morary.png',
   },
   {
@@ -392,6 +449,11 @@ export const PROJECTS: Project[] = [
       en: 'RoamMates — Travel Companion App',
     },
     category: 'design',
+    featured: true,
+    formatLabel: {
+      pt: 'UI/UX Mobile · Figma',
+      en: 'Mobile UI/UX · Figma',
+    },
     summary: {
       pt: 'Design completo de aplicativo mobile no Figma para conectar viajantes, acompanhado de protótipo em HTML e CSS.',
       en: 'Comprehensive mobile app UI design in Figma connecting fellow travelers, paired with an HTML/CSS prototype.',
@@ -422,6 +484,7 @@ export const PROJECTS: Project[] = [
       github: 'https://github.com/SaraCastilhos/RoamMates',
     },
     preview: 'roammates',
+    presentation: 'mobile',
     image: '/images/projects/roammates.png',
     imageFit: 'contain',
   },
@@ -432,6 +495,10 @@ export const PROJECTS: Project[] = [
       en: 'InfoCast — Tech Podcast Interface',
     },
     category: 'design',
+    formatLabel: {
+      pt: 'Design Editorial · Figma',
+      en: 'Editorial UI · Figma',
+    },
     summary: {
       pt: 'Interface web completa em tema dark-navy no Figma para um projeto de podcast voltado à tecnologia e inovação.',
       en: 'Complete dark-navy website UI design in Figma for a technology and innovation podcast platform.',
@@ -461,6 +528,7 @@ export const PROJECTS: Project[] = [
       figma: 'https://www.figma.com/design/XMr8bTC32TtzaJFURPvoeD/InfoCast?t=3VbtsJ1ztH6UsZk3-0',
     },
     preview: 'infocast',
+    presentation: 'standard',
     image: '/images/projects/infocast.png',
   },
   {
@@ -473,6 +541,10 @@ export const PROJECTS: Project[] = [
     badge: {
       pt: 'Projeto Acadêmico',
       en: 'Academic Project',
+    },
+    formatLabel: {
+      pt: 'Protótipo & Site Web',
+      en: 'Prototype & Website',
     },
     summary: {
       pt: 'Protótipo multi-página no Figma e site em HTML e CSS desenvolvido como trabalho de curso.',
@@ -505,6 +577,7 @@ export const PROJECTS: Project[] = [
       figma: 'https://www.figma.com/design/0pdB8iPDw0EGIbwIwz8JW1/Site-da-Vidra%C3%A7aria?t=5UFIWYFN3Yp0gtJ5-0',
     },
     preview: 'vidracaria',
+    presentation: 'standard',
     image: '/images/projects/vidracaria.png',
   },
 ];
@@ -570,37 +643,79 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'languages',
     title: { pt: 'Linguagens', en: 'Languages' },
-    accent: 'pink',
-    items: ['C', 'Java', 'JavaScript', 'TypeScript', 'Python (básico)'],
+    summary: {
+      pt: 'Lógica estruturada, tipagem no front-end e base sólida de programação.',
+      en: 'Structured programming logic, typed front-end code, and solid language fundamentals.',
+    },
+    accent: 'blue',
+    items: {
+      pt: ['C', 'Java', 'JavaScript', 'TypeScript', 'Python (básico)'],
+      en: ['C', 'Java', 'JavaScript', 'TypeScript', 'Python (basic)'],
+    },
   },
   {
     id: 'web',
     title: { pt: 'Desenvolvimento Web', en: 'Web Development' },
-    accent: 'blue',
-    items: ['HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'React', 'Next.js', 'Node.js', 'Express', 'APIs REST'],
+    summary: {
+      pt: 'Construção de aplicações completas, interfaces responsivas e APIs integradas.',
+      en: 'Building full-stack web apps, responsive interfaces, and integrated APIs.',
+    },
+    accent: 'pink',
+    items: {
+      pt: ['HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'React', 'Next.js', 'Node.js', 'Express', 'APIs REST'],
+      en: ['HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'React', 'Next.js', 'Node.js', 'Express', 'REST APIs'],
+    },
   },
   {
     id: 'databases',
     title: { pt: 'Bancos de Dados', en: 'Databases' },
-    accent: 'pink',
-    items: ['PostgreSQL', 'Supabase', 'MySQL', 'MongoDB'],
-  },
-  {
-    id: 'qa',
-    title: { pt: 'Testes & Qualidade (QA)', en: 'Testing & Quality (QA)' },
+    summary: {
+      pt: 'Modelagem relacional e orientada a documentos, persistência e migração de dados.',
+      en: 'Relational and document modeling, persistence, and database migrations.',
+    },
     accent: 'blue',
-    items: ['Jest', 'Supertest', 'Vitest', 'Plano de Testes', 'Relatório de Testes'],
+    items: {
+      pt: ['PostgreSQL', 'MySQL', 'MongoDB'],
+      en: ['PostgreSQL', 'MySQL', 'MongoDB'],
+    },
   },
   {
-    id: 'design-tools',
-    title: { pt: 'Design & Ferramentas', en: 'Design & Tooling' },
+    id: 'design',
+    title: { pt: 'Design', en: 'Design' },
+    summary: {
+      pt: 'Prototipação de interfaces, fluxos de navegação e materiais visuais.',
+      en: 'Interface prototyping, user flows, and visual communication assets.',
+    },
     accent: 'pink',
-    items: ['Figma', 'Canva', 'Git', 'GitHub', 'VS Code', 'Swagger', 'Trello'],
+    items: {
+      pt: ['Figma (interfaces e protótipos)', 'Canva'],
+      en: ['Figma (interfaces & prototypes)', 'Canva'],
+    },
+  },
+  {
+    id: 'tools',
+    title: { pt: 'Ferramentas', en: 'Tools' },
+    summary: {
+      pt: 'Versionamento de código, documentação de APIs, organização e produtividade.',
+      en: 'Version control, API documentation, workflow organization, and productivity tooling.',
+    },
+    accent: 'blue',
+    items: {
+      pt: ['Git', 'GitHub', 'VS Code', 'Trello', 'Swagger', 'Google Colab', 'Assistentes de IA'],
+      en: ['Git', 'GitHub', 'VS Code', 'Trello', 'Swagger', 'Google Colab', 'AI Assistants'],
+    },
   },
   {
     id: 'infra',
-    title: { pt: 'Redes & Hardware', en: 'Networking & Hardware' },
-    accent: 'blue',
-    items: ['Fundamentos de Redes', 'Manutenção de Microcomputadores'],
+    title: { pt: 'Redes e Hardware', en: 'Networking & Hardware' },
+    summary: {
+      pt: 'Base prática de infraestrutura aprendida ao longo da formação técnica no CIMOL.',
+      en: 'Practical infrastructure foundations studied throughout the IT Technician program at CIMOL.',
+    },
+    accent: 'pink',
+    items: {
+      pt: ['Fundamentos de redes', 'Manutenção de microcomputadores'],
+      en: ['Networking fundamentals', 'PC hardware maintenance'],
+    },
   },
 ];

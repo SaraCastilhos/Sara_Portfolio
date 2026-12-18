@@ -1,106 +1,139 @@
-import { ArrowUpRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/projects';
 import type { Translations } from '../i18n/translations';
 import { Reveal } from './Reveal';
 
 interface ContactSectionProps {
   t: Translations['contact'];
+  backToTopLabel: string;
 }
 
-export function ContactSection({ t }: ContactSectionProps) {
-  const cards = [
+export function ContactSection({ t, backToTopLabel }: ContactSectionProps) {
+  const directoryLinks = [
     {
-      title: t.emailCardTitle,
-      action: t.emailCardAction,
-      href: `mailto:${PROFILE.email}`,
-      external: false,
-      icon: Mail,
-      tint: 'rose' as const,
-    },
-    {
-      title: t.linkedinCardTitle,
-      action: t.linkedinCardAction,
+      label: t.linkedinLabel,
+      value: '/in/sara-amabili-castilhos',
       href: PROFILE.linkedin,
-      external: true,
       icon: Linkedin,
-      tint: 'blue' as const,
+      accent: 'sky' as const,
     },
     {
-      title: t.githubCardTitle,
-      action: t.githubCardAction,
+      label: t.githubLabel,
+      value: '@SaraCastilhos',
       href: PROFILE.github,
-      external: true,
       icon: Github,
-      tint: 'blue' as const,
+      accent: 'sky' as const,
     },
     {
-      title: t.resumeCardTitle,
-      action: t.resumeCardAction,
+      label: t.resumeLabel,
+      value: t.resumeAction,
       href: PROFILE.resumePdf,
-      external: true,
       icon: FileText,
-      tint: 'rose' as const,
+      accent: 'rose' as const,
     },
   ];
 
   return (
     <footer
       id="contato"
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-alt)] py-16 transition-colors duration-200 sm:py-20"
+      className="relative overflow-hidden bg-[var(--bg-editorial-dark)] text-[#EDF2FA] transition-colors duration-200"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* Subtle top coral-to-blue hairline */}
+      <div
+        aria-hidden="true"
+        className="h-px w-full bg-gradient-to-r from-transparent via-[#F080A2]/60 to-transparent"
+      />
+
+      <div className="mx-auto max-w-6xl px-4 pt-16 pb-10 sm:px-6 sm:pt-24 sm:pb-12 lg:px-8">
         <Reveal>
-          <div
-            style={{ boxShadow: 'var(--card-shadow)' }}
-            className="rounded-3xl border border-[var(--accent-blue-border)] bg-[var(--bg-surface)] p-7 sm:p-10"
-          >
-            <div className="max-w-2xl">
-              <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent-rose)]">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+            {/* Left Editorial Invitation */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-medium tracking-widest uppercase text-[#F080A2]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F080A2]" />
                 {t.eyebrow}
-              </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+              </div>
+
+              <h2 className="mt-4 font-serif-display text-4xl leading-[1.08] font-medium tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
                 {t.heading}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#B2C2D8] sm:text-base">
                 {t.subtitle}
               </p>
+
+              {/* Direct mailto editorial display link */}
+              <div className="mt-8">
+                <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#80BAF5]">
+                  {t.emailLabel}
+                </span>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="group mt-2 inline-flex items-center gap-2.5 break-all font-serif-display text-xl text-white underline decoration-[#F080A2]/60 decoration-1 underline-offset-8 transition-colors hover:text-[#FAD0DE] hover:decoration-[#F080A2] sm:text-2xl"
+                >
+                  <Mail className="h-5 w-5 shrink-0 text-[#F080A2]" />
+                  <span>{PROFILE.email}</span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#F080A2] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {cards.map((card) => {
-                const Icon = card.icon;
-                return (
-                  <a
-                    key={card.title}
-                    href={card.href}
-                    target={card.external ? '_blank' : undefined}
-                    rel={card.external ? 'noreferrer' : undefined}
-                    className="card-lift group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] p-4 hover:border-[var(--accent-blue)] hover:bg-[var(--bg-surface)]"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:-translate-y-0.5 ${
-                          card.tint === 'rose'
-                            ? 'border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)] text-[var(--accent-rose)]'
-                            : 'border-[var(--accent-blue-border)] bg-[var(--accent-blue-tint)] text-[var(--accent-blue)]'
-                        }`}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-blue)]" />
-                    </div>
-                    <div className="mt-4">
-                      <div className="text-xs font-medium text-[var(--ink-muted)]">{card.title}</div>
-                      <div className="mt-0.5 break-all text-sm font-semibold text-[var(--ink-primary)]">
-                        {card.action}
+            {/* Right Clean Directory Rows */}
+            <div className="lg:col-span-5">
+              <div className="divide-y divide-white/12 border-y border-white/12">
+                {directoryLinks.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-center justify-between gap-4 py-4.5 transition-colors hover:bg-white/[0.03] sm:px-2"
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <span
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                            item.accent === 'rose'
+                              ? 'border-[#F080A2]/35 bg-[#F080A2]/12 text-[#F5A3BC]'
+                              : 'border-[#80BAF5]/30 bg-[#80BAF5]/12 text-[#9CC7F6]'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <div>
+                          <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#8EA2BE]">
+                            {item.label}
+                          </div>
+                          <div className="text-sm font-semibold text-white transition-colors group-hover:text-[#9CC7F6]">
+                            {item.value}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </a>
-                );
-              })}
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8EA2BE] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F080A2]" />
+                    </a>
+                  );
+                })}
+              </div>
+
+              <p className="mt-4 font-mono-tech text-xs text-[#8EA2BE]">
+                {t.availabilityNote}
+              </p>
             </div>
           </div>
         </Reveal>
+
+        {/* Bottom bar */}
+        <div className="mt-14 flex justify-end border-t border-white/10 pt-6">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono-tech text-xs text-[#CBD8EA] transition-all hover:border-[#F080A2]/60 hover:text-white"
+          >
+            {backToTopLabel}
+            <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
+          </button>
+        </div>
       </div>
     </footer>
   );

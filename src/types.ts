@@ -18,6 +18,14 @@ export type PreviewVariant =
   | 'infocast'
   | 'vidracaria';
 
+export type ProjectPresentation =
+  | 'spotlight'
+  | 'wide'
+  | 'mobile'
+  | 'terminal'
+  | 'api'
+  | 'standard';
+
 export interface LocalizedText {
   pt: string;
   en: string;
@@ -40,15 +48,20 @@ export interface Project {
   category: ProjectCategory;
   featured?: boolean;
   badge?: LocalizedText;
+  formatLabel: LocalizedText;
   summary: LocalizedText;
   context: LocalizedText;
   whatWasBuilt: LocalizedText;
   highlights: LocalizedList;
   note?: LocalizedText;
-  stack: string[];
+  stack: LocalizedList | string[];
   links: ProjectLinks;
   preview: PreviewVariant;
+  presentation: ProjectPresentation;
   image?: string;
+  imageLabel?: LocalizedText;
+  secondaryImage?: string;
+  secondaryImageLabel?: LocalizedText;
   imageFit?: 'cover' | 'contain';
 }
 
@@ -65,6 +78,7 @@ export interface StudyExercise {
 export interface SkillGroup {
   id: string;
   title: LocalizedText;
+  summary: LocalizedText;
   accent: 'pink' | 'blue';
-  items: string[];
+  items: LocalizedList;
 }

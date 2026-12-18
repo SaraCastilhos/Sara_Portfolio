@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
+import { AboutSection } from './components/AboutSection';
 import { CategoryPage } from './components/CategoryPage';
 import { ContactSection } from './components/ContactSection';
-import { IntroSection } from './components/IntroSection';
+import { HeroSection } from './components/HeroSection';
+import { MarqueeStrip } from './components/MarqueeStrip';
 import { Navbar } from './components/Navbar';
+import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { TRANSLATIONS } from './i18n/translations';
-import type { CategoryRoute, Language } from './types';
+import type { CategoryRoute, Language, Project } from './types';
 
 const LANG_STORAGE_KEY = 'portfolio-sara-lang';
 const THEME_STORAGE_KEY = 'portfolio-sara-theme';
@@ -51,7 +54,8 @@ export function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [activeCategory, setActiveCategory] = useState<CategoryRoute | null>(parseCategoryFromHash);
-  const [activeSection, setActiveSection] = useState<string>('sobre');
+  const [activeSection, setActiveSection] = useState<string>('topo');
+  const [modalState, setModalState] = useState<{ project: Project; list: Project[] } | null>(null);
 
   const t = TRANSLATIONS[lang];
 
@@ -88,7 +92,7 @@ export function App() {
       return;
     }
 
-    const sectionIds = ['sobre', 'projetos', 'habilidades', 'contato'];
+    const sectionIds = ['topo', 'projetos', 'sobre', 'habilidades', 'contato'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -104,11 +108,19 @@ export function App() {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-20% 0px -45% 0px', threshold: [0.08, 0.25, 0.5] }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
+  }, [activeCategory]);
+
+  useEffect(() => {
+    if (activeCategory !== null) {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+    }
   }, [activeCategory]);
 
   const handleToggleTheme = () => {
@@ -116,9 +128,9 @@ export function App() {
   };
 
   const handleOpenCategory = (category: CategoryRoute) => {
+    setModalState(null);
     setActiveCategory(category);
-    window.location.hash = `projetos/${category}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.history.pushState(null, '', `#projetos/${category}`);
   };
 
   const handleNavigateHome = (sectionId?: string) => {
@@ -146,6 +158,14 @@ export function App() {
     }
   };
 
+  const handleOpenProject = (project: Project, list: Project[]) => {
+    setModalState({ project, list });
+  };
+
+  const handleSelectModalProject = (project: Project) => {
+    setModalState((prev) => (prev ? { ...prev, project } : { project, list: [project] }));
+  };
+
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-200">
       <Navbar
@@ -157,6 +177,7 @@ export function App() {
         t={t.nav}
         onNavigateHome={handleNavigateHome}
       />
+
       <main>
         {activeCategory ? (
           <CategoryPage
@@ -164,17 +185,38 @@ export function App() {
             lang={lang}
             t={t.projects}
             onSelectCategory={handleOpenCategory}
+            onOpenProject={handleOpenProject}
             onBackHome={() => handleNavigateHome('projetos')}
           />
         ) : (
           <>
-            <IntroSection hero={t.hero} about={t.about} />
-            <ProjectsSection t={t.projects} onOpenCategory={handleOpenCategory} />
+            <HeroSection hero={t.hero} />
+            <MarqueeStrip
+              items={t.marquee}
+              ariaLabel={lang === 'pt' ? 'Áreas de atuação' : 'Focus areas'}
+            />
+            <ProjectsSection
+              lang={lang}
+              t={t.projects}
+              onOpenCategory={handleOpenCategory}
+              onOpenProject={handleOpenProject}
+            />
+            <AboutSection about={t.about} />
             <SkillsSection lang={lang} t={t.skills} />
           </>
         )}
       </main>
-      <ContactSection t={t.contact} />
+
+      <ContactSection t={t.contact} backToTopLabel={t.nav.backToTop} />
+
+      <ProjectModal
+        project={modalState?.project ?? null}
+        projectsList={modalState?.list ?? []}
+        lang={lang}
+        t={t.projects}
+        onSelectProject={handleSelectModalProject}
+        onClose={() => setModalState(null)}
+      />
     </div>
   );
 }
