@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Award, Briefcase, ExternalLink, Globe, GraduationCap, Minus, Plus } from 'lucide-react';
+import { Award, Briefcase, ExternalLink, Globe, GraduationCap } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { PROFILE } from '../data/projects';
 import type { Translations } from '../i18n/translations';
@@ -22,7 +22,6 @@ const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
 export function AboutSection({ about, onScrollToSection }: AboutSectionProps) {
   const [eventFilter, setEventFilter] = useState<EventFilter>('all');
-  const [activePillar, setActivePillar] = useState<number>(0);
   const [activeChapter, setActiveChapter] = useState<string>('sobre-historia');
   const sectionRef = useRef<HTMLElement>(null);
   const railTrackRef = useRef<HTMLDivElement>(null);
@@ -90,11 +89,11 @@ export function AboutSection({ about, onScrollToSection }: AboutSectionProps) {
     return () => ctx.revert();
   }, []);
 
-  // Refresh ScrollTrigger when accordion or events list changes height
+  // Refresh ScrollTrigger when events list changes height
   useEffect(() => {
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
-  }, [eventFilter, activePillar]);
+  }, [eventFilter]);
 
   // Track active chapter cleanly via IntersectionObserver
   useEffect(() => {
@@ -135,7 +134,7 @@ export function AboutSection({ about, onScrollToSection }: AboutSectionProps) {
     <section
       id="sobre"
       ref={sectionRef}
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 transition-colors duration-200 sm:py-24"
+      className="overflow-x-clip border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 transition-colors duration-200 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Sticky Editorial Split */}
@@ -194,7 +193,7 @@ export function AboutSection({ about, onScrollToSection }: AboutSectionProps) {
           {/* Right Scrolling Narrative Column */}
           <div className="space-y-12 lg:col-span-7">
             {/* História */}
-            <Reveal delayMs={40}>
+            <Reveal direction="right" distance={44} delayMs={40}>
               <div id="sobre-historia" className="scroll-mt-28 space-y-4">
                 <p className="max-w-[58ch] text-[15px] leading-[1.78] text-[var(--ink-primary)] text-pretty sm:text-[17px]">
                   {about.bio1}
@@ -205,76 +204,8 @@ export function AboutSection({ about, onScrollToSection }: AboutSectionProps) {
               </div>
             </Reveal>
 
-            {/* Como penso — Soft Harmonious Interactive Accordion */}
-            <Reveal delayMs={70}>
-              <div id="sobre-principios" className="scroll-mt-28">
-                <p className="mb-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--accent-rose)]">
-                  {about.pillarsTitle}
-                </p>
-
-                <div className="space-y-2.5">
-                  {about.pillars.map((pillar, idx) => {
-                    const isActive = activePillar === idx;
-                    return (
-                      <div
-                        key={pillar.title}
-                        className={`relative overflow-hidden rounded-xl border transition-colors duration-200 ${
-                          isActive
-                            ? 'border-[var(--accent-blue-border)] bg-[var(--accent-blue-tint)]/65 text-[var(--ink-primary)]'
-                            : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--border-strong)]'
-                        }`}
-                      >
-                        {isActive && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute top-0 bottom-0 left-0 w-[3px] bg-[var(--accent-rose)]"
-                          />
-                        )}
-
-                        <button
-                          type="button"
-                          aria-expanded={isActive}
-                          onClick={() => setActivePillar(idx)}
-                          className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
-                        >
-                          <span className="font-serif-display text-lg font-medium tracking-[-0.015em] sm:text-[19px]">
-                            {pillar.title}
-                          </span>
-                          <span
-                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                              isActive
-                                ? 'border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)] text-[var(--accent-rose)]'
-                                : 'border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] text-[var(--ink-muted)]'
-                            }`}
-                          >
-                            {isActive ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-                          </span>
-                        </button>
-
-                        <AnimatePresence initial={false}>
-                          {isActive && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: 'auto' }}
-                              exit={{ opacity: 0, height: 0 }}
-                              transition={{ duration: 0.24, ease: EXPO_OUT }}
-                              className="overflow-hidden"
-                            >
-                              <p className="max-w-[58ch] px-5 pt-0 pb-4.5 text-sm leading-relaxed text-[var(--ink-secondary)] text-pretty">
-                                {pillar.body}
-                              </p>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </Reveal>
-
             {/* Trajetória — Clean Light 2-Column Hairline Ledger + EF SET Strip */}
-            <Reveal delayMs={100}>
+            <Reveal direction="right" distance={44} delayMs={90}>
               <div id="sobre-trajetoria" className="scroll-mt-28">
                 <h3 className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--accent-blue)]">
                   {about.journeyTitle}

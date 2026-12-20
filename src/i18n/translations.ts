@@ -14,12 +14,6 @@ export interface EventEntry {
   certUrl?: string;
 }
 
-export interface NarrativePillar {
-  index: string;
-  title: string;
-  body: string;
-}
-
 export interface AboutChapter {
   id: string;
   label: string;
@@ -93,8 +87,6 @@ export interface Translations {
     chapters: AboutChapter[];
     bio1: string;
     bio2: string;
-    pillarsTitle: string;
-    pillars: NarrativePillar[];
     journeyTitle: string;
     educationTitle: string;
     educationPeriod: string;
@@ -245,30 +237,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       heading: 'Sobre mim',
       chapters: [
         { id: 'sobre-historia', label: 'História' },
-        { id: 'sobre-principios', label: 'Como penso' },
         { id: 'sobre-trajetoria', label: 'Trajetória' },
         { id: 'sobre-comunidade', label: 'Comunidade' },
       ],
       bio1: 'Tenho 18 anos, moro em Igrejinha (RS) e curso o Ensino Médio Integrado ao Técnico em Informática no CIMOL (Taquara/RS). Gosto de transitar entre a lógica do código, a organização de projetos e o cuidado visual das interfaces — sempre aprendendo na prática e estruturando bem cada etapa.',
       bio2: 'Além dos projetos acadêmicos, participo de hackathons e encontros regionais de tecnologia, onde troco ideias, trabalho em equipe e acompanho como a tecnologia resolve problemas reais.',
-      pillarsTitle: 'Como penso e trabalho',
-      pillars: [
-        {
-          index: '01',
-          title: 'Curiosidade prática',
-          body: 'Exploro diferentes frentes — do back-end e bancos de dados ao design de interfaces — porque entender o todo ajuda a construir soluções mais coerentes.',
-        },
-        {
-          index: '02',
-          title: 'Organização & atenção aos detalhes',
-          body: 'Estruturo etapas com clareza, cuido dos detalhes visuais e valido o que foi feito antes de considerar algo pronto.',
-        },
-        {
-          index: '03',
-          title: 'Criatividade & colaboração',
-          body: 'Boas ideias ganham força quando construídas em equipe, ouvindo outras perspectivas e iterando com disposição para aprender.',
-        },
-      ],
       journeyTitle: 'Formação, Experiência & Idiomas',
       educationTitle: 'Formação Técnica',
       educationPeriod: '2024 – atual',
@@ -456,30 +429,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       heading: 'About me',
       chapters: [
         { id: 'sobre-historia', label: 'Story' },
-        { id: 'sobre-principios', label: 'How I think' },
         { id: 'sobre-trajetoria', label: 'Journey' },
         { id: 'sobre-comunidade', label: 'Community' },
       ],
       bio1: 'I am 18 years old, based in Igrejinha (RS, Brazil), completing my High School Integrated IT Technician program at CIMOL (Taquara/RS). I enjoy moving across software logic, structured workflows, and visual interface craft — always learning by building and organizing every step carefully.',
       bio2: 'Beyond coursework, I join hackathons and regional tech gatherings to collaborate in teams, exchange ideas, and see how technology solves real-world problems.',
-      pillarsTitle: 'How I think & build',
-      pillars: [
-        {
-          index: '01',
-          title: 'Hands-on curiosity',
-          body: 'I explore multiple areas — from back-end and databases to interface design — because seeing the whole picture leads to more thoughtful solutions.',
-        },
-        {
-          index: '02',
-          title: 'Organization & detail',
-          body: 'I structure workflows clearly, care about visual details, and validate behavior thoroughly before calling a project complete.',
-        },
-        {
-          index: '03',
-          title: 'Creativity & teamwork',
-          body: 'Good ideas grow stronger through collaboration, listening to different perspectives, and staying eager to learn.',
-        },
-      ],
       journeyTitle: 'Education, Experience & Languages',
       educationTitle: 'Technical Education',
       educationPeriod: '2024 – present',
