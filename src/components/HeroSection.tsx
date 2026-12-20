@@ -136,7 +136,7 @@ export function HeroSection({
           {/* Left Typographic Column */}
           <div className="md:col-span-7 lg:col-span-8">
             <div
-              className="hero-fade-rise inline-flex items-center gap-2 font-mono-tech text-xs font-medium tracking-[0.04em] text-[var(--ink-secondary)]"
+              className="hero-from-left inline-flex items-center gap-2 font-mono-tech text-xs font-medium tracking-[0.04em] text-[var(--ink-secondary)]"
               style={{ animationDelay: '30ms' }}
             >
               <span className="h-2 w-2 rounded-full bg-[var(--accent-rose)]" />
@@ -179,16 +179,16 @@ export function HeroSection({
             </h1>
 
             <p
-              className="hero-fade-rise mt-6 max-w-[46ch] text-base leading-[1.65] text-[var(--ink-secondary)] text-pretty sm:text-[18px]"
-              style={{ animationDelay: '260ms' }}
+              className="hero-from-left mt-6 max-w-[46ch] text-base leading-[1.65] text-[var(--ink-secondary)] text-pretty sm:text-[18px]"
+              style={{ animationDelay: '240ms' }}
             >
               {hero.intro}
             </p>
 
             {/* Primary & Secondary CTAs */}
             <div
-              className="hero-fade-rise mt-8 flex flex-wrap items-center gap-3.5"
-              style={{ animationDelay: '330ms' }}
+              className="hero-from-left mt-8 flex flex-wrap items-center gap-3.5"
+              style={{ animationDelay: '320ms' }}
             >
               <Magnetic strength={10}>
                 <a
@@ -257,8 +257,11 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right Sculpted Geometric Color-Block Portrait with 3D Tilt */}
-          <div className="relative mx-auto w-full max-w-[245px] sm:max-w-[260px] md:col-span-5 md:mr-0 md:ml-auto md:max-w-[245px] lg:col-span-4 lg:max-w-[275px]">
+          {/* Right Sculpted Geometric Color-Block Portrait with 3D Tilt (enters from right) */}
+          <div
+            className="hero-from-right relative mx-auto w-full max-w-[245px] sm:max-w-[260px] md:col-span-5 md:mr-0 md:ml-auto md:max-w-[245px] lg:col-span-4 lg:max-w-[275px]"
+            style={{ animationDelay: '180ms' }}
+          >
             <div className="relative pt-3 pr-3 pb-1 pl-2">
               {/* Soft coral offset geometric backing plane */}
               <div

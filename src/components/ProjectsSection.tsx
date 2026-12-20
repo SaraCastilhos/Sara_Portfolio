@@ -24,6 +24,7 @@ import { Magnetic } from './Magnetic';
 import { MaskedHeading } from './MaskedHeading';
 import { ProjectPreview } from './ProjectPreview';
 import { Reveal } from './Reveal';
+import { WatercolorAtmosphere } from './WatercolorAtmosphere';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -291,9 +292,10 @@ export function ProjectsSection({
   return (
     <section
       id="projetos"
-      className="bg-[var(--bg-alt)] py-16 transition-colors duration-200 sm:py-24"
+      className="relative overflow-x-clip bg-[var(--bg-alt)] py-16 transition-colors duration-200 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <WatercolorAtmosphere variant="sides" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Clean Header with Masked Typographic Reveal */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <MaskedHeading className="font-serif-display text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.02] font-normal tracking-[-0.03em] text-[var(--ink-primary)]">
@@ -938,17 +940,24 @@ export function ProjectsSection({
                   transition={{ duration: 0.24, ease: EXPO_OUT }}
                   className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
                 >
-                  {desktopRows.map((row) => {
+                  {desktopRows.map((row, rowIdx) => {
+                    const cardDir = rowIdx % 3 === 0 ? 'left' : rowIdx % 3 === 2 ? 'right' : 'up';
                     if (row.kind === 'project') {
                       const p = row.project;
                       const stack = stackOf(p);
                       return (
-                        <article
+                        <Reveal
                           key={row.key}
+                          direction={cardDir}
+                          distance={44}
+                          delayMs={Math.min((rowIdx % 3) * 65, 160)}
+                          className="h-full"
+                        >
+                        <article
                           data-cursor={`${t.detailsBtn} ↗`}
                           onPointerMove={handleCardSpotlight}
                           onClick={() => onOpenProject(p, visibleProjectsList)}
-                          className="spotlight-card group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-blue-border)]"
+                          className="spotlight-card group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-blue-border)]"
                         >
                           <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-soft)]">
                             {p.image ? (
@@ -1052,15 +1061,22 @@ export function ProjectsSection({
                             </div>
                           </div>
                         </article>
+                        </Reveal>
                       );
                     }
 
                     const ex = row.exercise;
                     return (
-                      <article
+                      <Reveal
                         key={row.key}
+                        direction={cardDir}
+                        distance={44}
+                        delayMs={Math.min((rowIdx % 3) * 65, 160)}
+                        className="h-full"
+                      >
+                      <article
                         onPointerMove={handleCardSpotlight}
-                        className="spotlight-card group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-blue-border)]"
+                        className="spotlight-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-blue-border)]"
                       >
                         {ex.image && (
                           <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-soft)]">
@@ -1107,6 +1123,7 @@ export function ProjectsSection({
                           </div>
                         </div>
                       </article>
+                      </Reveal>
                     );
                   })}
                 </motion.div>

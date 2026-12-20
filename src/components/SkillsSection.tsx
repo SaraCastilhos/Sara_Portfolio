@@ -6,6 +6,7 @@ import type { Translations } from '../i18n/translations';
 import type { Language, Project, StudyExercise } from '../types';
 import { MaskedHeading } from './MaskedHeading';
 import { Reveal } from './Reveal';
+import { WatercolorAtmosphere } from './WatercolorAtmosphere';
 
 interface SkillsSectionProps {
   lang: Language;
@@ -95,9 +96,10 @@ export function SkillsSection({ lang, t, onOpenProject }: SkillsSectionProps) {
   return (
     <section
       id="habilidades"
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-alt)] py-16 transition-colors duration-200 sm:py-24"
+      className="relative overflow-x-clip border-t border-[var(--border-subtle)] bg-[var(--bg-alt)] py-16 transition-colors duration-200 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <WatercolorAtmosphere variant="sky" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <MaskedHeading className="font-serif-display text-[clamp(2.25rem,4.6vw,3.4rem)] leading-[1.02] font-normal tracking-[-0.03em] text-[var(--ink-primary)]">
             {t.heading}
@@ -238,7 +240,12 @@ export function SkillsSection({ lang, t, onOpenProject }: SkillsSectionProps) {
             const items = group.items[lang];
 
             return (
-              <Reveal key={group.id} delayMs={Math.min(idx * 35, 180)}>
+              <Reveal
+                key={group.id}
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                distance={46}
+                delayMs={Math.min(idx * 45, 200)}
+              >
                 <div className="group relative grid gap-5 py-7 transition-colors hover:bg-[var(--bg-surface)]/55 sm:px-4 lg:grid-cols-12 lg:items-center lg:gap-10">
                   <span
                     aria-hidden="true"

@@ -6,11 +6,21 @@ interface RevealProps {
   delayMs?: number;
   className?: string;
   y?: number;
+  /** Direction from which the element enters ('left'/'right' slide in from outside). */
+  direction?: 'up' | 'left' | 'right';
+  distance?: number;
 }
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
-export function Reveal({ children, delayMs = 0, className = '', y = 18 }: RevealProps) {
+export function Reveal({
+  children,
+  delayMs = 0,
+  className = '',
+  y = 18,
+  direction = 'up',
+  distance = 48,
+}: RevealProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inView = useInView(wrapperRef, { once: true, amount: 'some' });
   const [fallbackVisible, setFallbackVisible] = useState(false);
@@ -45,13 +55,21 @@ export function Reveal({ children, delayMs = 0, className = '', y = 18 }: Reveal
     };
   }, [visible]);
 
+  const hidden =
+    direction === 'left'
+      ? { opacity: 0, x: -distance, y: 0 }
+      : direction === 'right'
+        ? { opacity: 0, x: distance, y: 0 }
+        : { opacity: 0, x: 0, y };
+  const shown = { opacity: 1, x: 0, y: 0 };
+
   return (
     <div ref={wrapperRef} className={className}>
       <motion.div
-        initial={{ opacity: 0, y }}
-        animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y }}
+        initial={hidden}
+        animate={visible ? shown : hidden}
         transition={{
-          duration: 0.54,
+          duration: direction === 'up' ? 0.54 : 0.76,
           delay: delayMs / 1000,
           ease: EXPO_OUT,
         }}
