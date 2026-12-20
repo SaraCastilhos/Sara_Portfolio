@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
 import { CategoryPage } from './components/CategoryPage';
 import { ContactSection } from './components/ContactSection';
@@ -8,6 +10,8 @@ import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
+import { StudioCursor } from './components/StudioCursor';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { TRANSLATIONS } from './i18n/translations';
 import type { CategoryRoute, Language, Project } from './types';
 
@@ -54,8 +58,11 @@ export function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [activeCategory, setActiveCategory] = useState<CategoryRoute | null>(parseCategoryFromHash);
+  const [catalogFilter, setCatalogFilter] = useState<CategoryRoute>('all');
   const [activeSection, setActiveSection] = useState<string>('topo');
   const [modalState, setModalState] = useState<{ project: Project; list: Project[] } | null>(null);
+
+  const { scrollToTarget } = useSmoothScroll({ isPaused: Boolean(modalState) });
 
   const t = TRANSLATIONS[lang];
 
@@ -111,17 +118,30 @@ export function App() {
       { rootMargin: '-20% 0px -45% 0px', threshold: [0.08, 0.25, 0.5] }
     );
 
+    const onScrollBottom = () => {
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSection('contato');
+      }
+    };
+
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', onScrollBottom, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScrollBottom);
+    };
   }, [activeCategory]);
 
   useEffect(() => {
     if (activeCategory !== null) {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      });
+      scrollToTarget(0, { immediate: true });
     }
-  }, [activeCategory]);
+    const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(rafId);
+  }, [activeCategory, scrollToTarget]);
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
@@ -145,9 +165,9 @@ export function App() {
 
     const scrollNow = () => {
       if (!sectionId || sectionId === 'topo') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTarget(0);
       } else {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        scrollToTarget(`#${sectionId}`, { offset: -72 });
       }
     };
 
@@ -167,57 +187,79 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-200">
-      <Navbar
-        lang={lang}
-        onToggleLang={setLang}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-        activeSection={activeSection}
-        t={t.nav}
-        onNavigateHome={handleNavigateHome}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-200">
+        <Navbar
+          lang={lang}
+          onToggleLang={setLang}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          activeSection={activeSection}
+          t={t.nav}
+          onNavigateHome={handleNavigateHome}
+        />
 
-      <main>
-        {activeCategory ? (
-          <CategoryPage
-            category={activeCategory}
-            lang={lang}
-            t={t.projects}
-            onSelectCategory={handleOpenCategory}
-            onOpenProject={handleOpenProject}
-            onBackHome={() => handleNavigateHome('projetos')}
-          />
-        ) : (
-          <>
-            <HeroSection hero={t.hero} />
-            <MarqueeStrip
-              items={t.marquee}
-              ariaLabel={lang === 'pt' ? 'Áreas de atuação' : 'Focus areas'}
-            />
-            <ProjectsSection
+        <main>
+          {activeCategory ? (
+            <CategoryPage
+              category={activeCategory}
               lang={lang}
               t={t.projects}
-              onOpenCategory={handleOpenCategory}
+              onSelectCategory={handleOpenCategory}
               onOpenProject={handleOpenProject}
+              onBackHome={() => handleNavigateHome('projetos')}
             />
-            <AboutSection about={t.about} />
-            <SkillsSection lang={lang} t={t.skills} />
-          </>
-        )}
-      </main>
+          ) : (
+            <>
+              <HeroSection
+                hero={t.hero}
+                theme={theme}
+                onScrollToSection={(id) => handleNavigateHome(id)}
+              />
+              <MarqueeStrip
+                items={t.marquee}
+                ariaLabel={lang === 'pt' ? 'Áreas de atuação' : 'Focus areas'}
+              />
+              <ProjectsSection
+                lang={lang}
+                t={t.projects}
+                activeCatalogFilter={catalogFilter}
+                onCatalogFilterChange={setCatalogFilter}
+                onOpenCategory={handleOpenCategory}
+                onOpenProject={handleOpenProject}
+                isModalOpen={Boolean(modalState)}
+              />
+              <AboutSection
+                about={t.about}
+                onScrollToSection={(target) => scrollToTarget(target, { offset: -96 })}
+              />
+              <SkillsSection
+                lang={lang}
+                t={t.skills}
+                onOpenProject={handleOpenProject}
+              />
+            </>
+          )}
+        </main>
 
-      <ContactSection t={t.contact} backToTopLabel={t.nav.backToTop} />
+        <ContactSection
+          t={t.contact}
+          backToTopLabel={t.nav.backToTop}
+          onScrollToTop={() => scrollToTarget(0)}
+        />
 
-      <ProjectModal
-        project={modalState?.project ?? null}
-        projectsList={modalState?.list ?? []}
-        lang={lang}
-        t={t.projects}
-        onSelectProject={handleSelectModalProject}
-        onClose={() => setModalState(null)}
-      />
-    </div>
+        <ProjectModal
+          project={modalState?.project ?? null}
+          projectsList={modalState?.list ?? []}
+          lang={lang}
+          t={t.projects}
+          onSelectProject={handleSelectModalProject}
+          onClose={() => setModalState(null)}
+        />
+
+        <StudioCursor />
+      </div>
+    </MotionConfig>
   );
 }
 
