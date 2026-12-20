@@ -1,5 +1,6 @@
 import { useState, type MouseEvent } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { Translations } from '../i18n/translations';
 import type { Language, Project } from '../types';
 
@@ -8,6 +9,8 @@ interface ProjectPreviewProps {
   lang: Language;
   t: Translations['projects'];
   size?: 'spotlight' | 'featured' | 'standard' | 'modal';
+  instanceId?: string;
+  surface?: 'default' | 'stage';
 }
 
 interface RpgChoice {
@@ -141,6 +144,8 @@ const API_ENDPOINTS: Record<'api-social' | 'api-store', ApiEndpoint[]> = {
   ],
 };
 
+const SNAPPY_SPRING = { type: 'spring' as const, stiffness: 480, damping: 35 };
+
 function stopClick(e: MouseEvent) {
   e.stopPropagation();
 }
@@ -150,19 +155,22 @@ export function ProjectPreview({
   lang,
   t,
   size = 'standard',
+  instanceId = 'card',
+  surface = 'default',
 }: ProjectPreviewProps) {
+  const isStage = surface === 'stage';
   const [activeView, setActiveView] = useState<'primary' | 'secondary'>('primary');
   const [rpgChoice, setRpgChoice] = useState<RpgChoice['id'] | null>(null);
   const [apiIndex, setApiIndex] = useState<number>(0);
 
   const heightClass =
     size === 'spotlight'
-      ? 'h-64 sm:h-80 lg:h-[360px]'
+      ? 'h-64 sm:h-80 lg:h-full lg:min-h-[360px]'
       : size === 'modal'
         ? 'h-64 sm:h-80'
         : size === 'featured'
-          ? 'h-60 sm:h-72'
-          : 'h-52 sm:h-56';
+          ? 'h-[310px] sm:h-[325px]'
+          : 'h-56 sm:h-60';
 
   // 1. Interactive Terminal Specimen for C RPG (life-or-death decision from RPG.c)
   if (project.presentation === 'terminal') {
@@ -180,18 +188,34 @@ export function ProjectPreview({
             ? 'font-semibold text-emerald-300'
             : 'text-[#F5A3BC]';
 
+    const statusDotColor =
+      selectedChoice?.outcome === 'death'
+        ? 'bg-[#FDA4AF]'
+        : selectedChoice?.outcome === 'danger'
+          ? 'bg-amber-300'
+          : selectedChoice?.outcome === 'survive'
+            ? 'bg-emerald-300'
+            : 'bg-[#7FB8F2]';
+
     return (
       <div
         onClick={stopClick}
-        className="relative flex h-full min-h-[290px] w-full flex-col justify-between bg-[#0D1627] p-4 text-[#E6EDF8] sm:min-h-[310px] sm:p-5"
+        className={`relative flex ${
+          size === 'spotlight'
+            ? 'h-full min-h-[340px] lg:min-h-0'
+            : size === 'featured'
+              ? 'h-[310px] sm:h-[325px]'
+              : 'h-full min-h-[290px] sm:min-h-[310px]'
+        } w-full flex-col justify-between bg-[#0B1526] p-4 text-[#E6EDF8] sm:p-5`}
       >
         {/* Top bar */}
         <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F080A2]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#80BAF5]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F27EA0]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#7FB8F2]" />
             <span className="h-2.5 w-2.5 rounded-full bg-slate-500" />
-            <span className="ml-2 font-mono-tech text-[11px] text-[#9CC7F6]">
+            <span className="ml-2 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#A5CEF7]">
+              <span className={`h-1.5 w-1.5 rounded-full ${statusDotColor}`} />
               RPG.c · terminal
             </span>
           </div>
@@ -200,33 +224,44 @@ export function ProjectPreview({
               type="button"
               onClick={() => setRpgChoice(null)}
               aria-label={lang === 'pt' ? 'Reiniciar escolha' : 'Reset choice'}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-0.5 font-mono-tech text-[10px] text-slate-300 transition-colors hover:border-[#80BAF5]/60 hover:text-white"
+              className="inline-flex cursor-pointer items-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono-tech text-[10px] text-slate-300 transition-colors hover:border-[#7FB8F2]/60 hover:text-white"
             >
               <RotateCcw className="h-3 w-3" />
-              <span>{lang === 'pt' ? 'Tentar de novo' : 'Try again'}</span>
+              <span>{lang === 'pt' ? 'Reiniciar' : 'Reset'}</span>
             </button>
           )}
         </div>
 
-        {/* Live narrative area */}
-        <div className="my-3.5 flex-1 space-y-2 font-mono-tech text-[11px] leading-relaxed break-words sm:text-xs">
-          {lines.map((line, i) => (
-            <p
-              key={`${rpgChoice ?? 'intro'}-${i}`}
-              className={
-                i === 0
-                  ? 'text-[#80BAF5]'
-                  : i === lines.length - 1
-                    ? outcomeTone
-                    : 'text-slate-300'
-              }
+        {/* Live narrative area with custom slim dark scrollbar */}
+        <div className="terminal-scroll my-3 flex-1 overflow-y-auto pr-1 font-mono-tech text-[11px] leading-relaxed break-words sm:text-xs">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${rpgChoice ?? 'intro'}-${lang}`}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-2"
             >
-              {line}
-              {i === lines.length - 1 && (
-                <span className="animate-cursor-blink ml-1 inline-block h-3 w-1.5 translate-y-0.5 bg-[#F080A2]" />
-              )}
-            </p>
-          ))}
+              {lines.map((line, i) => (
+                <p
+                  key={`${i}-${line}`}
+                  className={
+                    i === 0
+                      ? 'text-[#7FB8F2]'
+                      : i === lines.length - 1
+                        ? outcomeTone
+                        : 'text-slate-300'
+                  }
+                >
+                  {line}
+                  {i === lines.length - 1 && (
+                    <span className="animate-cursor-blink ml-1 inline-block h-3 w-1.5 translate-y-0.5 bg-[#F27EA0]" />
+                  )}
+                </p>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* Spoiler-free life-or-death choices */}
@@ -247,10 +282,10 @@ export function ProjectPreview({
                   key={choice.id}
                   type="button"
                   onClick={() => setRpgChoice(choice.id)}
-                  className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono-tech text-[10px] font-medium transition-all ${
+                  className={`cursor-pointer rounded border px-2.5 py-1 font-mono-tech text-[10px] font-medium transition-colors ${
                     active
                       ? activeStyle
-                      : 'border-white/15 bg-white/5 text-slate-300 hover:border-[#80BAF5]/60 hover:text-white'
+                      : 'border-white/15 bg-white/5 text-slate-300 hover:border-[#7FB8F2]/60 hover:text-white'
                   }`}
                 >
                   {choice.label[lang]}
@@ -264,7 +299,10 @@ export function ProjectPreview({
   }
 
   // 2. Interactive REST API Contract Inspector
-  if (project.presentation === 'api' && (project.preview === 'api-social' || project.preview === 'api-store')) {
+  if (
+    project.presentation === 'api' &&
+    (project.preview === 'api-social' || project.preview === 'api-store')
+  ) {
     const endpoints = API_ENDPOINTS[project.preview];
     const activeEndpoint = endpoints[apiIndex] ?? endpoints[0];
     const isStore = project.preview === 'api-store';
@@ -284,7 +322,7 @@ export function ProjectPreview({
         </div>
 
         {/* Clickable routes */}
-        <div className="mt-2.5 space-y-1.5">
+        <div className="my-auto space-y-1.5 py-2">
           {endpoints.map((ep, idx) => {
             const isSelected = idx === apiIndex;
             const isPost = ep.method === 'POST';
@@ -293,9 +331,9 @@ export function ProjectPreview({
                 key={ep.path}
                 type="button"
                 onClick={() => setApiIndex(idx)}
-                className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-left font-mono-tech text-[11px] transition-all ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-2.5 py-2 text-left font-mono-tech text-[11px] transition-colors ${
                   isSelected
-                    ? 'border-[var(--accent-blue)] bg-[var(--bg-surface)] shadow-xs'
+                    ? 'border-[var(--accent-blue)] bg-[var(--bg-surface)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 opacity-80 hover:opacity-100'
                 }`}
               >
@@ -311,64 +349,96 @@ export function ProjectPreview({
                   </span>
                   <span className="truncate text-[var(--ink-primary)]">{ep.path}</span>
                 </span>
-                <span className="shrink-0 text-[10px] text-[var(--ink-muted)]">{ep.status}</span>
+                <span className="shrink-0 text-[10px] text-[var(--ink-muted)] tabular-nums">
+                  {ep.status}
+                </span>
               </button>
             );
           })}
         </div>
 
         {/* Live response snippet */}
-        <div className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[#0F1A2E] px-3 py-2 font-mono-tech text-[10px] text-[#CBE1FA]">
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[#0B1526] px-3 py-2 font-mono-tech text-[10px] text-[#CBE1FA]">
           <div className="mb-0.5 flex items-center justify-between text-[9px] text-slate-400">
             <span>{t.interactiveHintApi}</span>
-            <span className="text-emerald-300">{activeEndpoint.status}</span>
+            <span className="text-emerald-300 tabular-nums">{activeEndpoint.status}</span>
           </div>
-          <p className="truncate">{activeEndpoint.response}</p>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={`${project.preview}-${apiIndex}`}
+              initial={{ opacity: 0, y: 2 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -2 }}
+              transition={{ duration: 0.16 }}
+              className="truncate"
+            >
+              {activeEndpoint.response}
+            </motion.p>
+          </AnimatePresence>
         </div>
       </div>
     );
   }
 
-  // 3. Mobile Smartphone Frame for RoamMates
+  // 3. Mobile Smartphone Frame for RoamMates — clean header band with ZERO bezel overlap
   if (project.presentation === 'mobile' && project.image) {
     const mobileContainerHeight =
       size === 'modal'
         ? 'h-[400px] sm:h-[440px]'
-        : size === 'featured'
-          ? 'h-[315px] sm:h-[345px]'
-          : 'h-[290px] sm:h-[315px]';
+        : size === 'spotlight'
+          ? 'h-full min-h-[340px] lg:min-h-0'
+          : size === 'featured'
+            ? 'h-[310px] sm:h-[325px]'
+            : 'h-[285px] sm:h-[305px]';
 
     const screenHeight =
-      size === 'modal' ? 'h-[330px] sm:h-[365px]' : 'h-[244px] sm:h-[272px]';
+      size === 'modal'
+        ? 'h-[310px] sm:h-[345px]'
+        : size === 'spotlight'
+          ? 'h-[295px] sm:h-[330px] lg:h-[395px]'
+          : 'h-[222px] sm:h-[236px]';
 
     return (
       <div
-        className={`relative flex ${mobileContainerHeight} w-full flex-col items-center justify-between overflow-hidden bg-[var(--bg-alt)] px-5 pt-3.5 pb-4`}
+        className={`relative flex ${mobileContainerHeight} w-full flex-col justify-between overflow-hidden px-4 pt-3.5 pb-4 sm:px-5 ${
+          isStage ? 'bg-[#0F1E36]' : 'bg-[var(--bg-alt)]'
+        }`}
       >
-        {/* Subtle editorial radial highlight behind phone */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-60"
+          className="pointer-events-none absolute inset-0 opacity-65"
           style={{
-            backgroundImage:
-              'radial-gradient(circle at 50% 56%, var(--accent-blue-tint) 0%, transparent 68%)',
+            backgroundImage: isStage
+              ? 'radial-gradient(circle at 50% 60%, rgba(127, 184, 242, 0.16) 0%, transparent 66%)'
+              : 'radial-gradient(circle at 50% 60%, var(--accent-blue-tint) 0%, transparent 66%)',
           }}
         />
 
-        <div className="relative z-10 mb-2 flex w-full items-center justify-between">
-          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+        {/* Dedicated non-overlapping top metadata row */}
+        <div className="relative z-10 flex w-full shrink-0 items-center justify-between gap-2 pb-2">
+          <span
+            className={`font-mono-tech text-[10px] uppercase tracking-[0.08em] ${
+              isStage ? 'text-[#9BB0CB]' : 'text-[var(--ink-muted)]'
+            }`}
+          >
             Figma · Mobile Flow
           </span>
-          <span className="rounded-full border border-[var(--accent-blue-border)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tech text-[9px] text-[var(--accent-blue)]">
+          <span
+            className={`shrink-0 rounded-full border px-2 py-0.5 font-mono-tech text-[9px] ${
+              isStage
+                ? 'border-[#7FB8F2]/30 bg-[#7FB8F2]/12 text-[#A5CEF7]'
+                : 'border-[var(--accent-blue-border)] bg-[var(--bg-surface)] text-[var(--accent-blue)]'
+            }`}
+          >
             iOS / Android
           </span>
         </div>
 
-        {/* Realistic smartphone bezel locked to exact 312/678 aspect ratio (zero squishing/cropping) */}
+        {/* Realistic smartphone bezel locked to exact 312/678 aspect ratio */}
         <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center">
-          <div className="rounded-[1.5rem] border-[4px] border-[#18263E] bg-[#18263E] p-1 shadow-xl transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03]">
-            <div className="mx-auto mb-1 h-1 w-9 rounded-full bg-slate-600/80" />
-            <div className={`${screenHeight} aspect-[312/678] overflow-hidden rounded-[1.15rem] bg-white`}>
+          <div className="rounded-[1.45rem] border-[4px] border-[#132238] bg-[#132238] p-1 shadow-lg transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.025]">
+            <div className="mx-auto mb-1 h-1 w-8 rounded-full bg-slate-600/80" />
+            <div className={`${screenHeight} aspect-[312/678] overflow-hidden rounded-[1.1rem] bg-white`}>
               <img
                 src={project.image}
                 alt={project.title[lang]}
@@ -382,7 +452,7 @@ export function ProjectPreview({
     );
   }
 
-  // 4. Real Screenshot in Clean Browser Frame (full natural aspect-ratio integrity — zero cropping)
+  // 4. Real Screenshot in Clean Browser Frame (full natural aspect-ratio integrity)
   if (project.image) {
     const hasSecondary = Boolean(project.secondaryImage);
     const activeSrc =
@@ -397,9 +467,11 @@ export function ProjectPreview({
         : project.formatLabel[lang];
 
     const isMvc = project.id === 'mvc-completo';
+    const isFeaturedCard = size === 'featured';
 
-    const aspectClass =
-      project.id === 'morary'
+    const aspectClass = isFeaturedCard
+      ? 'h-[246px] sm:h-[260px]'
+      : project.id === 'morary'
         ? 'aspect-[1512/721]'
         : project.id === 'infocast'
           ? 'aspect-[790/442]'
@@ -414,25 +486,41 @@ export function ProjectPreview({
             ? 'bg-[#F3F6FA]'
             : 'bg-white';
 
+    const pillLayoutId = `fhdod-view-pill-${instanceId}-${project.id}`;
+
     return (
       <div
-        className={`relative flex w-full flex-col justify-center bg-[var(--bg-alt)] p-3 sm:p-4 ${
-          size === 'spotlight' ? 'h-full' : ''
+        className={`relative flex w-full flex-col justify-center p-4 sm:p-5 ${
+          isStage ? 'bg-[#0F1E36]' : 'bg-[var(--bg-surface-soft)]'
+        } ${
+          size === 'spotlight'
+            ? 'h-full min-h-[340px] lg:min-h-0'
+            : isFeaturedCard
+              ? 'h-[310px] sm:h-[325px]'
+              : ''
         }`}
       >
-        <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xs">
-          {/* Minimal browser / showcase top bar */}
-          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+        <div
+          className={`overflow-hidden rounded-lg border ${
+            isStage ? 'border-white/12 bg-[#132238]' : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]'
+          }`}
+        >
+          {/* Minimal browser top bar */}
+          <div
+            className={`flex min-w-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2 ${
+              isStage ? 'border-white/10 bg-[#0D1A2E]' : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]'
+            }`}
+          >
             <div className="flex min-w-0 items-center gap-2">
               <span className="flex shrink-0 items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[var(--accent-rose)]/75" />
-                <span className="h-2 w-2 rounded-full bg-[var(--accent-blue)]/55" />
-                <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+                <span className="h-2 w-2 rounded-full bg-[#F47A9E]/80" />
+                <span className="h-2 w-2 rounded-full bg-[#7FB8F2]/65" />
+                <span className={`h-2 w-2 rounded-full ${isStage ? 'bg-white/20' : 'bg-[var(--border-strong)]'}`} />
               </span>
               <span
-                className={`truncate font-mono-tech text-[10px] text-[var(--ink-muted)] ${
-                  hasSecondary ? 'hidden sm:inline' : ''
-                }`}
+                className={`truncate font-mono-tech text-[10px] ${
+                  isStage ? 'text-[#9BB0CB]' : 'text-[var(--ink-muted)]'
+                } ${hasSecondary ? 'hidden sm:inline' : ''}`}
               >
                 {domainLabel}
               </span>
@@ -441,46 +529,76 @@ export function ProjectPreview({
             {hasSecondary && project.imageLabel && project.secondaryImageLabel && (
               <div
                 onClick={stopClick}
-                className="inline-flex max-w-full shrink-0 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] p-0.5"
+                className={`relative inline-flex max-w-full shrink-0 items-center rounded-full border p-0.5 ${
+                  isStage ? 'border-white/14 bg-white/5' : 'border-[var(--border-subtle)] bg-[var(--bg-surface-soft)]'
+                }`}
                 role="group"
                 aria-label={lang === 'pt' ? 'Alternar tela do projeto' : 'Switch project view'}
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveView('primary')}
-                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-semibold transition-all focus-visible:rounded-full ${
-                    activeView === 'primary'
-                      ? 'bg-[var(--btn-blue-bg)] text-white'
-                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  {project.imageLabel[lang]}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveView('secondary')}
-                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-semibold transition-all focus-visible:rounded-full ${
-                    activeView === 'secondary'
-                      ? 'bg-[var(--btn-rose-bg)] text-white'
-                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  {project.secondaryImageLabel[lang]}
-                </button>
+                {(
+                  [
+                    {
+                      id: 'primary',
+                      label: project.imageLabel[lang],
+                      activeClass: isStage ? 'bg-[#275E9E]' : 'bg-[var(--btn-blue-bg)]',
+                    },
+                    {
+                      id: 'secondary',
+                      label: project.secondaryImageLabel[lang],
+                      activeClass: isStage ? 'bg-[#CE4870]' : 'bg-[var(--btn-rose-bg)]',
+                    },
+                  ] as const
+                ).map((option) => {
+                  const isActive = activeView === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => setActiveView(option.id)}
+                      className={`relative cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-semibold transition-colors ${
+                        isActive
+                          ? 'text-white'
+                          : isStage
+                            ? 'text-[#A9B8CE] hover:text-white'
+                            : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId={pillLayoutId}
+                          transition={SNAPPY_SPRING}
+                          className={`absolute inset-0 rounded-full ${option.activeClass}`}
+                        />
+                      )}
+                      <span className="relative z-10">{option.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
 
           {/* Live full-integrity screenshot viewport */}
-          <div className={`relative w-full overflow-hidden ${aspectClass} ${canvasBg}`}>
-            <img
-              src={activeSrc}
-              alt={project.title[lang]}
-              loading="lazy"
-              className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-            />
+          <div
+            className={`project-aperture relative w-full overflow-hidden ${aspectClass} ${
+              size === 'spotlight' ? 'max-h-[410px]' : ''
+            } ${canvasBg}`}
+          >
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeSrc}
+                src={activeSrc}
+                alt={project.title[lang]}
+                loading="lazy"
+                initial={{ opacity: hasSecondary ? 0.35 : 1 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0.35 }}
+                transition={{ duration: 0.2 }}
+                className="project-aperture-img h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.018]"
+              />
+            </AnimatePresence>
             {isMvc && (
-              <span className="pointer-events-none absolute right-2.5 bottom-2.5 rounded-md border border-[var(--accent-blue-border)] bg-[var(--bg-surface)]/95 px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--accent-blue)] shadow-xs">
+              <span className="pointer-events-none absolute right-2.5 bottom-2.5 rounded border border-[var(--accent-blue-border)] bg-[var(--bg-surface)]/95 px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--accent-blue)]">
                 Models · Views (EJS) · Controllers
               </span>
             )}
@@ -499,20 +617,22 @@ export function ProjectPreview({
         <span className="font-mono-tech text-[11px] font-semibold text-[var(--accent-blue)]">
           Eventhub · Capacity Control
         </span>
-        <span className="rounded-full border border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[var(--accent-rose-ink)]">
+        <span className="rounded-full border border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[var(--accent-rose-ink)] tabular-nums">
           18 / 20 {lang === 'pt' ? 'vagas' : 'seats'}
         </span>
       </div>
 
-      <div className="my-auto space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 shadow-xs">
+      <div className="my-auto space-y-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold text-[var(--ink-primary)]">
             {lang === 'pt' ? 'Workshop de Desenvolvimento Web' : 'Web Development Workshop'}
           </span>
-          <span className="font-mono-tech text-[10px] text-[var(--accent-blue)]">90%</span>
+          <span className="font-mono-tech text-[10px] text-[var(--accent-blue)] tabular-nums">
+            90%
+          </span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-alt)]">
-          <div className="h-full w-[90%] rounded-full bg-[var(--accent-blue)] transition-all duration-500 group-hover:bg-[var(--accent-rose)]" />
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-alt)]">
+          <div className="h-full w-[90%] rounded-full bg-[var(--accent-blue)] transition-colors duration-300 group-hover:bg-[var(--accent-rose)]" />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono-tech text-[10px] text-[var(--ink-muted)]">
           <span>{lang === 'pt' ? 'Validação de duplicidade ativa' : 'Duplicate sign-up guard'}</span>
