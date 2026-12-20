@@ -1,45 +1,64 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { motion, useInView } from 'motion/react';
 
 interface RevealProps {
   children: ReactNode;
   delayMs?: number;
   className?: string;
+  y?: number;
 }
 
-export function Reveal({ children, delayMs = 0, className = '' }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
+
+export function Reveal({ children, delayMs = 0, className = '', y = 18 }: RevealProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrapperRef, { once: true, amount: 'some' });
+  const [fallbackVisible, setFallbackVisible] = useState(false);
+
+  const visible = inView || fallbackVisible;
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
+    if (visible) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVisible(true);
+      setFallbackVisible(true);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
+    const checkVisibility = () => {
+      const el = wrapperRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 60;
+      if (rect.top <= window.innerHeight + 40 || atBottom) {
+        setFallbackVisible(true);
+      }
+    };
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    checkVisibility();
+    window.addEventListener('scroll', checkVisibility, { passive: true });
+    window.addEventListener('resize', checkVisibility, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', checkVisibility);
+      window.removeEventListener('resize', checkVisibility);
+    };
+  }, [visible]);
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`reveal-block ${visible ? 'is-visible' : ''} ${className}`}
-    >
-      {children}
+    <div ref={wrapperRef} className={className}>
+      <motion.div
+        initial={{ opacity: 0, y }}
+        animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y }}
+        transition={{
+          duration: 0.54,
+          delay: delayMs / 1000,
+          ease: EXPO_OUT,
+        }}
+        className="h-full"
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }

@@ -20,6 +20,11 @@ export interface NarrativePillar {
   body: string;
 }
 
+export interface AboutChapter {
+  id: string;
+  label: string;
+}
+
 export interface Translations {
   metaTitle: string;
   nav: {
@@ -43,21 +48,28 @@ export interface Translations {
     photoAlt: string;
     photoCaptionTitle: string;
     photoCaptionDetail: string;
-    scrollHint: string;
   };
   marquee: string[];
   projects: {
-    eyebrow: string;
     heading: string;
-    subtitle: string;
-    featuredTab: string;
+    featuredLabel: string;
+    catalogHeading: string;
+    prevLabel: string;
+    nextLabel: string;
     viewAllBtn: string;
-    openCategory: string;
     backToHome: string;
     allTabLabel: string;
     allTitle: string;
     allDescription: string;
+    itemsCountLabel: string;
     exercisesDividerLabel: string;
+    showMoreBtn: string;
+    showLessBtn: string;
+    swipeHint: string;
+    pauseAuto: string;
+    playAuto: string;
+    gridViewLabel: string;
+    listViewLabel: string;
     categories: CategoryMeta[];
     detailsBtn: string;
     liveBtn: string;
@@ -77,9 +89,8 @@ export interface Translations {
     };
   };
   about: {
-    eyebrow: string;
     heading: string;
-    lead: string;
+    chapters: AboutChapter[];
     bio1: string;
     bio2: string;
     pillarsTitle: string;
@@ -99,7 +110,6 @@ export interface Translations {
     englishDetail: string;
     englishCertLink: string;
     eventsTitle: string;
-    eventsSubtitle: string;
     eventFilterAll: string;
     eventFilterHackathon: string;
     eventFilterCommunity: string;
@@ -109,19 +119,23 @@ export interface Translations {
     events: EventEntry[];
   };
   skills: {
-    eyebrow: string;
     heading: string;
-    subtitle: string;
+    interactiveHint: string;
+    appliedInLabel: string;
+    academicFallback: string;
+    clearFilter: string;
   };
   contact: {
-    eyebrow: string;
     heading: string;
     subtitle: string;
     emailLabel: string;
+    copyEmail: string;
+    copiedEmail: string;
     linkedinLabel: string;
     githubLabel: string;
     resumeLabel: string;
     resumeAction: string;
+    colophon: string;
   };
 }
 
@@ -141,16 +155,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     hero: {
       nameFirstLine: 'Sara Amabili',
       nameSecondLine: 'Castilhos',
-      role: 'Estudante de Técnico em Informática · CIMOL',
+      role: 'Técnico em Informática · CIMOL',
       intro:
-        'Aprender na prática, organizar cada etapa e transformar ideias em sistemas e interfaces claras. Reúno aqui os projetos, protótipos e estudos que venho criando ao longo da minha formação técnica em tecnologia.',
+        'Projetos em desenvolvimento web, APIs, protótipos no Figma e estudos da minha formação técnica.',
       primaryCta: 'Explorar projetos',
       contactCta: 'Vamos conversar',
       resumeCta: 'Currículo (PDF)',
       photoAlt: 'Foto de perfil de Sara Amabili Castilhos',
       photoCaptionTitle: 'Disponível para estágio em TI',
-      photoCaptionDetail: 'Disponibilidade integral · Igrejinha, RS',
-      scrollHint: 'Role para explorar',
+      photoCaptionDetail: 'Igrejinha, RS · Integral',
     },
     marquee: [
       'Sistemas Web Full-Stack',
@@ -161,19 +174,26 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       'Lógica & Estrutura em C',
     ],
     projects: {
-      eyebrow: 'Curadoria de Trabalhos',
-      heading: 'Projetos selecionados',
-      subtitle:
-        'Do desenvolvimento web aos protótipos no Figma e lógica em C — navegue pela seleção em destaque ou filtre por categoria.',
-      featuredTab: 'Destaques',
+      heading: 'Projetos',
+      featuredLabel: 'Em destaque',
+      catalogHeading: 'Catálogo completo',
+      prevLabel: 'Projeto anterior',
+      nextLabel: 'Próximo projeto',
       viewAllBtn: 'Ver catálogo completo',
-      openCategory: 'Explorar categoria',
       backToHome: 'Voltar ao portfólio',
       allTabLabel: 'Todos',
       allTitle: 'Todos os projetos',
       allDescription:
-        'Visão completa dos sistemas web, APIs, lógica em C, protótipos no Figma e estudos de front-end desenvolvidos ao longo da formação.',
+        'Sistemas web, APIs REST, lógica em C, protótipos no Figma e estudos de front-end.',
+      itemsCountLabel: 'itens',
       exercisesDividerLabel: 'Estudos & Exercícios de Front-end',
+      showMoreBtn: 'Ver mais projetos',
+      showLessBtn: 'Mostrar menos',
+      swipeHint: 'Arraste para o lado',
+      pauseAuto: 'Pausar alternância automática',
+      playAuto: 'Ativar alternância automática',
+      gridViewLabel: 'Visualizar em grade',
+      listViewLabel: 'Visualizar em lista',
       categories: [
         {
           id: 'web',
@@ -204,7 +224,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           tags: ['HTML5', 'CSS3', 'CSS Grid', 'Responsividade'],
         },
       ],
-      detailsBtn: 'Estudo de caso',
+      detailsBtn: 'Detalhes',
       liveBtn: 'Ver no ar',
       codeBtn: 'GitHub',
       figmaBtn: 'Figma',
@@ -222,11 +242,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       },
     },
     about: {
-      eyebrow: 'Quem está por trás do código',
-      heading: 'Sobre mim & trajetória',
-      lead: 'Curiosidade por múltiplas frentes da tecnologia, organização no processo e atenção real à experiência de quem usa.',
+      heading: 'Sobre mim',
+      chapters: [
+        { id: 'sobre-historia', label: 'História' },
+        { id: 'sobre-principios', label: 'Como penso' },
+        { id: 'sobre-trajetoria', label: 'Trajetória' },
+        { id: 'sobre-comunidade', label: 'Comunidade' },
+      ],
       bio1: 'Tenho 18 anos, moro em Igrejinha (RS) e curso o Ensino Médio Integrado ao Técnico em Informática no CIMOL (Taquara/RS). Gosto de transitar entre a lógica do código, a organização de projetos e o cuidado visual das interfaces — sempre aprendendo na prática e estruturando bem cada etapa.',
-      bio2: 'Além dos projetos acadêmicos, busco estar perto da comunidade de tecnologia em hackathons e encontros regionais, onde troco ideias, trabalho em equipe e amplio minha visão sobre como a tecnologia resolve problemas reais.',
+      bio2: 'Além dos projetos acadêmicos, participo de hackathons e encontros regionais de tecnologia, onde troco ideias, trabalho em equipe e acompanho como a tecnologia resolve problemas reais.',
       pillarsTitle: 'Como penso e trabalho',
       pillars: [
         {
@@ -237,12 +261,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         {
           index: '02',
           title: 'Organização & atenção aos detalhes',
-          body: 'Gosto de estruturar etapas com clareza, cuidar dos pequenos detalhes visuais e validar o que foi feito antes de considerar algo pronto.',
+          body: 'Estruturo etapas com clareza, cuido dos detalhes visuais e valido o que foi feito antes de considerar algo pronto.',
         },
         {
           index: '03',
           title: 'Criatividade & colaboração',
-          body: 'Acredito que boas ideias ganham força quando são construídas em equipe, ouvindo outras perspectivas e iterando com disposição para aprender.',
+          body: 'Boas ideias ganham força quando construídas em equipe, ouvindo outras perspectivas e iterando com disposição para aprender.',
         },
       ],
       journeyTitle: 'Formação, Experiência & Idiomas',
@@ -263,7 +287,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       englishDetail: 'Certificado oficial EF SET',
       englishCertLink: 'Verificar certificado',
       eventsTitle: 'Hackathons, Eventos & Comunidade',
-      eventsSubtitle: 'Participações em desafios colaborativos e encontros de inovação e tecnologia.',
       eventFilterAll: 'Todos',
       eventFilterHackathon: 'Hackathons',
       eventFilterCommunity: 'Eventos & Comunidade',
@@ -308,21 +331,24 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ],
     },
     skills: {
-      eyebrow: 'Base Técnica',
       heading: 'Tecnologias & ferramentas',
-      subtitle:
-        'Um panorama direto das linguagens, frameworks e ferramentas que utilizo na construção dos projetos e ao longo da formação técnica.',
+      interactiveHint: 'Selecione uma tecnologia para ver onde foi aplicada',
+      appliedInLabel: 'Aplicado em',
+      academicFallback: 'Praticado nas disciplinas do Técnico em Informática no CIMOL.',
+      clearFilter: 'Limpar seleção',
     },
     contact: {
-      eyebrow: 'Próximo Passo',
       heading: 'Vamos conversar?',
       subtitle:
-        'Estou em busca de uma oportunidade de estágio na área de Tecnologia da Informação, com disponibilidade integral e vontade de aprender e contribuir em diferentes frentes.',
+        'Busco uma oportunidade de estágio em Tecnologia da Informação, com disponibilidade integral e vontade de aprender e contribuir em diferentes frentes.',
       emailLabel: 'E-mail direto',
+      copyEmail: 'Copiar e-mail',
+      copiedEmail: 'E-mail copiado',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
       resumeLabel: 'Currículo completo',
       resumeAction: 'Abrir / baixar PDF',
+      colophon: '© 2026 Sara Amabili Castilhos · Igrejinha, RS',
     },
   },
   en: {
@@ -342,14 +368,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       nameSecondLine: 'Castilhos',
       role: 'IT Technician Student · CIMOL',
       intro:
-        'Learning hands-on, keeping every stage organized, and turning real problems into clear software and interfaces. Here I gather the projects, prototypes, and studies built throughout my technical IT journey.',
+        'Web systems, REST APIs, Figma prototypes, and studies built during my technical IT program.',
       primaryCta: 'Explore projects',
       contactCta: "Let's talk",
       resumeCta: 'Resume (PDF)',
       photoAlt: 'Portrait of Sara Amabili Castilhos',
       photoCaptionTitle: 'Open to IT Internships',
-      photoCaptionDetail: 'Full-time availability · Igrejinha, RS',
-      scrollHint: 'Scroll to explore',
+      photoCaptionDetail: 'Igrejinha, RS · Full-time',
     },
     marquee: [
       'Full-Stack Web Systems',
@@ -360,19 +385,26 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       'Logic & Algorithms in C',
     ],
     projects: {
-      eyebrow: 'Curated Work',
-      heading: 'Selected projects',
-      subtitle:
-        'From web development to Figma prototypes and C logic — browse the featured selection or filter by category.',
-      featuredTab: 'Featured',
+      heading: 'Projects',
+      featuredLabel: 'Featured',
+      catalogHeading: 'Full catalog',
+      prevLabel: 'Previous project',
+      nextLabel: 'Next project',
       viewAllBtn: 'View full catalog',
-      openCategory: 'Explore category',
       backToHome: 'Back to portfolio',
       allTabLabel: 'All',
       allTitle: 'All projects',
       allDescription:
-        'Complete catalog of web systems, REST APIs, C logic projects, Figma prototypes, and front-end studies created during my technical program.',
+        'Web systems, REST APIs, C logic projects, Figma prototypes, and front-end studies.',
+      itemsCountLabel: 'items',
       exercisesDividerLabel: 'Front-end Studies & Exercises',
+      showMoreBtn: 'Show more projects',
+      showLessBtn: 'Show less',
+      swipeHint: 'Swipe to explore',
+      pauseAuto: 'Pause auto-advance',
+      playAuto: 'Play auto-advance',
+      gridViewLabel: 'Grid view',
+      listViewLabel: 'List view',
       categories: [
         {
           id: 'web',
@@ -403,7 +435,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           tags: ['HTML5', 'CSS3', 'CSS Grid', 'Responsive'],
         },
       ],
-      detailsBtn: 'Case study',
+      detailsBtn: 'Details',
       liveBtn: 'Live demo',
       codeBtn: 'GitHub',
       figmaBtn: 'Figma',
@@ -421,11 +453,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       },
     },
     about: {
-      eyebrow: 'Behind the work',
-      heading: 'About me & journey',
-      lead: 'Curiosity across technology disciplines, structured execution, and genuine care for user clarity.',
+      heading: 'About me',
+      chapters: [
+        { id: 'sobre-historia', label: 'Story' },
+        { id: 'sobre-principios', label: 'How I think' },
+        { id: 'sobre-trajetoria', label: 'Journey' },
+        { id: 'sobre-comunidade', label: 'Community' },
+      ],
       bio1: 'I am 18 years old, based in Igrejinha (RS, Brazil), completing my High School Integrated IT Technician program at CIMOL (Taquara/RS). I enjoy moving across software logic, structured workflows, and visual interface craft — always learning by building and organizing every step carefully.',
-      bio2: 'Beyond coursework, I actively join hackathons and regional tech gatherings to collaborate in teams, exchange ideas, and broaden my perspective on solving real-world problems with technology.',
+      bio2: 'Beyond coursework, I join hackathons and regional tech gatherings to collaborate in teams, exchange ideas, and see how technology solves real-world problems.',
       pillarsTitle: 'How I think & build',
       pillars: [
         {
@@ -436,12 +472,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         {
           index: '02',
           title: 'Organization & detail',
-          body: 'I care about clear workflows, visual precision, and validating behavior thoroughly before calling a project complete.',
+          body: 'I structure workflows clearly, care about visual details, and validate behavior thoroughly before calling a project complete.',
         },
         {
           index: '03',
           title: 'Creativity & teamwork',
-          body: 'Great ideas grow stronger through collaboration, listening to different perspectives, and staying eager to learn.',
+          body: 'Good ideas grow stronger through collaboration, listening to different perspectives, and staying eager to learn.',
         },
       ],
       journeyTitle: 'Education, Experience & Languages',
@@ -462,7 +498,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       englishDetail: 'Verified EF SET Certificate',
       englishCertLink: 'Verify certificate',
       eventsTitle: 'Hackathons, Events & Community',
-      eventsSubtitle: 'Hands-on participation in collaborative challenges and technology events.',
       eventFilterAll: 'All',
       eventFilterHackathon: 'Hackathons',
       eventFilterCommunity: 'Events & Community',
@@ -507,21 +542,24 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ],
     },
     skills: {
-      eyebrow: 'Technical Foundation',
       heading: 'Technologies & tools',
-      subtitle:
-        'A concise overview of the languages, frameworks, and tools I use across my projects and technical education.',
+      interactiveHint: 'Select a technology to see where it was applied',
+      appliedInLabel: 'Applied in',
+      academicFallback: 'Practiced throughout coursework in the IT Technician program at CIMOL.',
+      clearFilter: 'Clear selection',
     },
     contact: {
-      eyebrow: 'Next Step',
       heading: "Let's talk?",
       subtitle:
-        'I am looking for an internship opportunity in Information Technology, with full-time availability and enthusiasm to learn and contribute across different areas.',
+        'Looking for an IT internship opportunity with full-time availability and eagerness to learn and contribute across different areas.',
       emailLabel: 'Direct Email',
+      copyEmail: 'Copy email',
+      copiedEmail: 'Email copied',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
       resumeLabel: 'Full Resume',
       resumeAction: 'Open / download PDF',
+      colophon: '© 2026 Sara Amabili Castilhos · Igrejinha, RS',
     },
   },
 };
