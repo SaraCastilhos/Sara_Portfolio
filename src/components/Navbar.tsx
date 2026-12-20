@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FileText, Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { PROFILE } from '../data/projects';
 import type { Translations } from '../i18n/translations';
 import type { Language } from '../types';
@@ -14,6 +15,9 @@ interface NavbarProps {
   onNavigateHome: (sectionId?: string) => void;
 }
 
+const SNAPPY_SPRING = { type: 'spring' as const, stiffness: 500, damping: 36, mass: 0.8 };
+const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
+
 export function Navbar({
   lang,
   onToggleLang,
@@ -24,30 +28,25 @@ export function Navbar({
   onNavigateHome,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
 
+  // Zero re-render scroll progress hairline
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  // Only flips boolean on threshold crossing (not per frame)
   useEffect(() => {
-    let rafId = 0;
-    const updateProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-      setScrollProgress(ratio);
+    const check = () => {
+      const next = window.scrollY > 36;
+      setIsScrolled((prev) => (prev === next ? prev : next));
     };
-
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateProgress);
-    };
-
-    updateProgress();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
   }, []);
 
   const navLinks = [
@@ -71,23 +70,88 @@ export function Navbar({
         ? 'Ativar modo escuro'
         : 'Switch to dark mode';
 
+  const renderLangToggle = (layoutGroup: string | null, compact = false) => (
+    <div
+      className="relative inline-flex shrink-0 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-[11px] font-semibold"
+      role="group"
+      aria-label="Language switcher"
+    >
+      {(['pt', 'en'] as const).map((code) => {
+        const isActive = lang === code;
+        return (
+          <button
+            key={code}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => onToggleLang(code)}
+            className={`relative cursor-pointer rounded-full ${
+              compact ? 'px-2 py-0.5' : 'px-2.5 py-1'
+            } uppercase tracking-[0.06em] transition-colors duration-150 ${
+              layoutGroup
+                ? isActive
+                  ? 'text-white'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                : isActive
+                  ? 'bg-[var(--btn-blue-bg)] text-white'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            {layoutGroup && isActive && (
+              <motion.span
+                layoutId={layoutGroup}
+                transition={SNAPPY_SPRING}
+                className="absolute inset-0 rounded-full bg-[var(--btn-blue-bg)]"
+              />
+            )}
+            <span className="relative z-10">{code}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const renderThemeIcon = () => (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span
+        key={theme}
+        initial={{ opacity: 0, rotate: -35, scale: 0.7 }}
+        animate={{ opacity: 1, rotate: 0, scale: 1 }}
+        exit={{ opacity: 0, rotate: 35, scale: 0.7 }}
+        transition={{ duration: 0.16, ease: EXPO_OUT }}
+        className="flex items-center justify-center"
+      >
+        {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      </motion.span>
+    </AnimatePresence>
+  );
+
   return (
     <>
-      <div
+      <motion.div
         aria-hidden="true"
-        className="reading-progress w-full"
-        style={{ transform: `scaleX(${scrollProgress})` }}
+        style={{ scaleX: smoothProgress }}
+        className="fixed top-0 right-0 left-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-rose)] will-change-transform"
       />
 
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-navbar)] backdrop-blur-md transition-colors duration-200">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+      <header
+        className={`sticky top-0 z-40 transition-all duration-300 ease-out ${
+          isScrolled ? 'md:px-4 md:pt-3' : ''
+        }`}
+      >
+        <div
+          className={`mx-auto flex items-center justify-between gap-2.5 px-4 transition-all duration-300 ease-out sm:px-6 lg:gap-4 ${
+            isScrolled
+              ? 'max-w-5xl border-b border-[var(--border-subtle)] bg-[var(--bg-navbar)] py-2.5 backdrop-blur-md md:rounded-full md:border md:border-[var(--border-strong)] md:px-5 md:py-2 md:shadow-[0_14px_38px_-18px_rgba(14,28,51,0.28)]'
+              : 'max-w-6xl border-b border-[var(--border-subtle)] bg-[var(--bg-navbar)] py-3.5 backdrop-blur-md lg:px-8'
+          }`}
+        >
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? t.closeMenu : t.openMenu}
               aria-expanded={menuOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-transform active:scale-95 md:hidden"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-transform duration-100 active:scale-95 md:hidden"
             >
               {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -95,16 +159,18 @@ export function Navbar({
             <button
               type="button"
               onClick={() => handleLinkClick('topo')}
-              className="group inline-flex cursor-pointer items-baseline gap-0.5 text-left"
+              className="group inline-flex shrink-0 cursor-pointer items-baseline gap-0.5 whitespace-nowrap text-left"
             >
-              <span className="font-serif-display text-lg font-medium tracking-tight text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-blue)] sm:text-xl">
+              <span className="font-serif-display text-lg font-medium tracking-[-0.02em] text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-blue)] sm:text-xl">
                 Sara Castilhos
               </span>
-              <span className="font-serif-display text-xl font-semibold text-[var(--accent-rose)]">.</span>
+              <span className="font-serif-display text-xl font-semibold text-[var(--accent-rose)]">
+                .
+              </span>
             </button>
           </div>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 md:flex lg:gap-1.5" aria-label="Primary">
             {navLinks.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -112,64 +178,44 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => handleLinkClick(item.id)}
-                  className={`nav-link-underline cursor-pointer text-sm font-medium transition-colors ${
+                  className={`relative cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors lg:px-3.5 lg:text-sm ${
                     isActive
-                      ? 'is-active text-[var(--ink-primary)]'
+                      ? 'text-[var(--ink-primary)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
-                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={SNAPPY_SPRING}
+                      className="absolute inset-0 rounded-full border border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)]"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden shrink-0 items-center gap-1.5 md:flex lg:gap-2">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={themeLabel}
               title={themeLabel}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-blue)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--accent-blue)] active:scale-95"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--accent-blue-border)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--accent-blue)] active:scale-95"
             >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {renderThemeIcon()}
             </button>
 
-            <div
-              className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs font-semibold"
-              role="group"
-              aria-label="Language switcher"
-            >
-              <button
-                type="button"
-                onClick={() => onToggleLang('pt')}
-                className={`cursor-pointer rounded-full px-2.5 py-1 transition-all duration-200 ${
-                  lang === 'pt'
-                    ? 'bg-[var(--btn-blue-bg)] text-white shadow-xs'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                PT
-              </button>
-              <button
-                type="button"
-                onClick={() => onToggleLang('en')}
-                className={`cursor-pointer rounded-full px-2.5 py-1 transition-all duration-200 ${
-                  lang === 'en'
-                    ? 'bg-[var(--btn-blue-bg)] text-white shadow-xs'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                EN
-              </button>
-            </div>
+            {renderLangToggle('lang-pill-desktop')}
 
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-blue)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--accent-blue)]"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--accent-blue-border)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--accent-blue)]"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -178,7 +224,7 @@ export function Navbar({
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-blue)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--accent-blue)]"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--accent-blue-border)] hover:bg-[var(--accent-blue-tint)] hover:text-[var(--accent-blue)]"
             >
               <Linkedin className="h-4 w-4" />
             </a>
@@ -186,99 +232,84 @@ export function Navbar({
               href={PROFILE.resumePdf}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-rose-ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-rose)] active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-rose-ink)] transition-colors duration-150 hover:border-[var(--accent-rose)] active:scale-[0.98]"
             >
               <FileText className="h-3.5 w-3.5" />
               {t.resume}
             </a>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex shrink-0 items-center gap-2 md:hidden">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={themeLabel}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] active:scale-95"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] active:scale-95"
             >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {renderThemeIcon()}
             </button>
 
-            <div
-              className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs font-semibold"
-              role="group"
-              aria-label="Language switcher"
-            >
-              <button
-                type="button"
-                onClick={() => onToggleLang('pt')}
-                className={`cursor-pointer rounded-full px-2 py-0.5 transition-colors ${
-                  lang === 'pt' ? 'bg-[var(--btn-blue-bg)] text-white' : 'text-[var(--ink-muted)]'
-                }`}
-              >
-                PT
-              </button>
-              <button
-                type="button"
-                onClick={() => onToggleLang('en')}
-                className={`cursor-pointer rounded-full px-2 py-0.5 transition-colors ${
-                  lang === 'en' ? 'bg-[var(--btn-blue-bg)] text-white' : 'text-[var(--ink-muted)]'
-                }`}
-              >
-                EN
-              </button>
-            </div>
+            {renderLangToggle(null, true)}
           </div>
         </div>
 
-        {menuOpen && (
-          <div className="animate-page-enter border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 md:hidden">
-            <nav className="flex flex-col gap-1.5" aria-label="Mobile navigation">
-              {navLinks.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleLinkClick(item.id)}
-                  className={`cursor-pointer rounded-lg px-2.5 py-2 text-left text-sm font-medium transition-colors ${
-                    activeSection === item.id
-                      ? 'bg-[var(--accent-blue-tint)] text-[var(--accent-blue-ink)]'
-                      : 'text-[var(--ink-primary)] hover:bg-[var(--bg-alt)]'
-                  }`}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: EXPO_OUT }}
+              className="absolute top-full right-0 left-0 border-b border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-4 shadow-xl md:hidden"
+            >
+              <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+                {navLinks.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleLinkClick(item.id)}
+                    className={`cursor-pointer rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                      activeSection === item.id
+                        ? 'bg-[var(--accent-blue-tint)] text-[var(--accent-blue-ink)]'
+                        : 'text-[var(--ink-primary)] hover:bg-[var(--bg-alt)]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-4">
+                <a
+                  href={PROFILE.resumePdf}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-rose-ink)]"
                 >
-                  {item.label}
-                </button>
-              ))}
-            </nav>
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-4">
-              <a
-                href={PROFILE.resumePdf}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-rose-border)] bg-[var(--accent-rose-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-rose-ink)]"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                {t.resume} (PDF)
-              </a>
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)]"
-              >
-                <Github className="h-3.5 w-3.5" />
-                GitHub
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)]"
-              >
-                <Linkedin className="h-3.5 w-3.5" />
-                LinkedIn
-              </a>
-            </div>
-          </div>
-        )}
+                  <FileText className="h-3.5 w-3.5" />
+                  {t.resume} (PDF)
+                </a>
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)]"
+                >
+                  <Github className="h-3.5 w-3.5" />
+                  GitHub
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)]"
+                >
+                  <Linkedin className="h-3.5 w-3.5" />
+                  LinkedIn
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );
